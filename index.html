@@ -2620,7 +2620,13 @@ STEP 06 땡큐캠핑에 게시물 등록 및 공유
   var startEl = start ? document.getElementById(start) : null;
   var hasStartView = !!(startEl && startEl.classList.contains('view'));
   showView(hasStartView ? start : 'view-1', hasStartView);
-  if (!hasStartView) window.scrollTo(0, 0);
+  if (!hasStartView) {
+    var resetTop = function(){ window.scrollTo(0, 0); };
+    resetTop();
+    requestAnimationFrame(resetTop);
+    window.addEventListener('load', resetTop);
+    setTimeout(resetTop, 60);
+  }
 
   $$('.js-goto').forEach(function(b){
     b.addEventListener('click', function(){
