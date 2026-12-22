@@ -2604,7 +2604,7 @@ STEP 06 땡큐캠핑에 게시물 등록 및 공유
       }
     });
     if (window.history && history.replaceState) history.replaceState(null, '', '#' + id);
-    if (scroll) window.scrollTo({ top: tabsTop, behavior: 'auto' });
+    if (scroll) window.scrollTo({ top: Math.max(0, tabsTop - 106), behavior: 'auto' });
   }
   tabs.forEach(function(t, i){
     t.addEventListener('click', function(){ showView(t.dataset.view, true); });
