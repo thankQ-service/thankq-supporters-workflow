@@ -2585,6 +2585,7 @@ STEP 06 땡큐캠핑에 게시물 등록 및 공유
   var tabs = $$('.viewtab');
   var panels = $$('.view');
   var tabbar = $('.viewtabs');
+  var tabsTop = Math.round((panels[0] && panels[0].offsetTop) || 0);
   function showView(id, scroll){
     tabs.forEach(function(t){
       var on = t.dataset.view === id;
@@ -2603,7 +2604,7 @@ STEP 06 땡큐캠핑에 게시물 등록 및 공유
       }
     });
     if (window.history && history.replaceState) history.replaceState(null, '', '#' + id);
-    if (scroll && tabbar) window.scrollTo({ top: tabbar.offsetTop, behavior: 'auto' });
+    if (scroll) window.scrollTo({ top: tabsTop, behavior: 'auto' });
   }
   tabs.forEach(function(t, i){
     t.addEventListener('click', function(){ showView(t.dataset.view, true); });
