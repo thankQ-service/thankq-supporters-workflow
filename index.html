@@ -1,0 +1,3000 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>땡큐캠핑 통합 마케팅 · 서포터즈 실행 워크플로우</title>
+<meta name="description" content="땡큐캠핑 공식 서포터즈 3개월 파일럿, 포천 유식물원 1호 모델, 프리미엄 제안서, 12/22 영업 후보 4곳을 하나로 엮은 통합 실행 워크플로우.">
+<meta name="theme-color" content="#FAF8F5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23234E3D'/%3E%3Cpath d='M5 24h22L16 7 5 24z' fill='none' stroke='%23FAF8F5' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --canvas:#FAF8F5;
+  --surface:#FFFFFF;
+  --surface-2:#F3F0EA;
+  --ink:#1F2421;
+  --ink-2:#454C47;
+  --muted:#6B716C;
+  --line:#E6E2DC;
+  --line-2:#CFC9C0;
+  --green:#234E3D;
+  --green-2:#1A3C2F;
+  --green-tint:#E9F0EB;
+  --terra:#D95A3A;
+  --terra-2:#B5482C;
+  --terra-tint:#FBEDE6;
+  --radius:8px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--canvas);color:var(--ink);font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;font-size:16px;line-height:1.65;letter-spacing:-0.005em;word-break:keep-all;overflow-wrap:anywhere}
+::selection{background:#234E3D;color:#fff}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px;border-radius:3px}
+img,svg{display:block;max-width:100%}
+a{color:var(--green);text-underline-offset:3px}
+h1,h2,h3,h4,p,ul,ol,dl,figure{margin:0}
+ul,ol{padding:0}
+button{font:inherit}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* topbar */
+.topbar{position:sticky;top:0;z-index:60;background:rgba(250,248,245,.95);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid var(--line)}
+.topbar-in{max-width:1120px;margin:0 auto;padding:0 24px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0;font-size:14.5px;font-weight:700;letter-spacing:-0.01em;white-space:nowrap}
+.brand svg{width:22px;height:22px;flex:0 0 auto;color:var(--green)}
+.brand em{font-style:normal;font-weight:500;color:var(--muted);margin-left:2px}
+.top-progress{display:flex;align-items:center;gap:12px;flex:0 0 auto}
+.tp-text{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tp-text strong{color:var(--ink);font-weight:700}
+.tp-track{display:block;width:104px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.tp-fill{display:block;height:100%;width:0;background:var(--green);border-radius:3px;transition:width .25s ease}
+@media (max-width:640px){.brand em{display:none}.tp-track{width:64px}.topbar-in{padding:0 16px}}
+
+/* view tabs */
+.viewtabs{position:sticky;top:56px;z-index:55;background:rgba(250,248,245,.96);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.viewtabs-in{max-width:1120px;margin:0 auto;padding:0 16px;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.viewtabs-in::-webkit-scrollbar{display:none}
+.viewtab{flex:0 0 auto;min-height:48px;padding:0 14px;border:0;border-bottom:2px solid transparent;background:none;font-size:14px;font-weight:600;color:var(--muted);cursor:pointer;display:inline-flex;align-items:center;gap:7px;white-space:nowrap;transition:color .15s ease,border-color .15s ease}
+.viewtab .vnum{font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--line-2);letter-spacing:.03em}
+.viewtab:hover{color:var(--ink)}
+.viewtab[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--green)}
+.viewtab[aria-selected="true"] .vnum{color:var(--terra)}
+
+/* hero */
+.hero{max-width:1120px;margin:0 auto;padding:56px 24px 40px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.13em;color:var(--green);display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.eyebrow::before{content:"";flex:0 0 auto;width:24px;height:1px;background:var(--green)}
+.hero h1{font-size:clamp(32px,4.6vw,52px);line-height:1.16;letter-spacing:-0.032em;font-weight:700;margin-bottom:20px}
+.lead{max-width:66ch;font-size:17px;line-height:1.7;color:var(--ink-2)}
+.params{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin-top:36px}
+.param{padding:20px 20px 20px 0;border-left:1px solid var(--line);padding-left:20px}
+.param:first-child{border-left:0;padding-left:0}
+.param b{display:block;font-size:21px;font-weight:700;letter-spacing:-0.02em;line-height:1.3;font-variant-numeric:tabular-nums;margin-bottom:4px}
+.param span{display:block;font-size:13px;line-height:1.5;color:var(--muted)}
+@media (max-width:860px){.params{grid-template-columns:1fr 1fr}.param{padding:16px 16px 16px 0}.param:nth-child(3){border-left:0;padding-left:0;border-top:1px solid var(--line)}.param:nth-child(4){border-top:1px solid var(--line)}}
+@media (max-width:640px){.hero{padding:40px 16px 32px}.lead{font-size:16px}}
+
+/* views and sections */
+.view{max-width:1120px;margin:0 auto;padding:0 24px 96px}
+.view[hidden]{display:none}
+.view.view-enter{animation:viewin .22s ease both}
+@keyframes viewin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.view.view-enter{animation:none}html{scroll-behavior:auto}}
+@media (max-width:640px){.view{padding:0 16px 72px}}
+.sec{padding-top:64px;scroll-margin-top:118px}
+.sec + .sec{border-top:1px solid var(--line);margin-top:56px}
+.sec-head{margin-bottom:28px}
+.sec-label{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sec-num{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.sec-tag{font-size:11.5px;font-weight:600;color:var(--muted);letter-spacing:.05em}
+.sec h2{font-size:clamp(24px,3vw,31px);line-height:1.25;letter-spacing:-0.025em;font-weight:700;margin-bottom:10px}
+.sec-desc{max-width:72ch;font-size:15px;color:var(--muted);line-height:1.65}
+.sub{font-size:18px;font-weight:700;letter-spacing:-0.015em;line-height:1.4;margin:32px 0 12px}
+.sub:first-child{margin-top:0}
+.mini{font-size:15px;font-weight:700;margin:20px 0 8px}
+.prose p{max-width:74ch;font-size:15.5px;line-height:1.75;color:var(--ink-2)}
+.prose p + p{margin-top:10px}
+.note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:10px}
+.mt8{margin-top:8px}.mt16{margin-top:16px}.mt24{margin-top:24px}.mt32{margin-top:32px}
+
+/* lists */
+.clean{list-style:none;display:grid;gap:7px}
+.clean li{position:relative;padding-left:16px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.clean li::before{content:"";position:absolute;left:0;top:.85em;width:7px;height:1px;background:var(--muted)}
+.clean li b{color:var(--ink);font-weight:600}
+.numlist{list-style:none;counter-reset:nl;display:grid;gap:10px}
+.numlist li{counter-increment:nl;position:relative;padding-left:34px;font-size:15px;line-height:1.6;color:var(--ink-2)}
+.numlist li::before{content:counter(nl,decimal-leading-zero);position:absolute;left:0;top:.12em;font-size:12px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:.03em}
+.numlist li b{color:var(--ink);font-weight:600}
+.numlist li span{display:block;color:var(--muted);font-size:14px;line-height:1.55;margin-top:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px 40px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px 32px}
+@media (max-width:820px){.grid2,.grid3{grid-template-columns:1fr}}
+
+/* tables */
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:14.5px;line-height:1.55;min-width:520px}
+th,td{padding:11px 16px;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}
+thead th{background:var(--surface-2);font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+tbody tr:last-child td{border-bottom:0}
+tbody th{font-weight:600;color:var(--ink);white-space:nowrap;background:none}
+td strong,th strong{font-weight:700;color:var(--ink)}
+.tbl-key td:first-child,.tbl-key th[scope="row"]{font-weight:600;color:var(--ink);white-space:nowrap}
+.tbl-num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tbl-center{text-align:center}
+.tbl-note{font-size:13px;color:var(--muted);line-height:1.6;margin-top:10px}
+@media (max-width:640px){th,td{padding:10px 12px}table{font-size:14px}}
+
+/* callouts */
+.callout{margin:22px 0;padding:16px 20px;border-left:3px solid var(--green);background:var(--green-tint);border-radius:0 var(--radius) var(--radius) 0}
+.callout.warn{border-left-color:var(--terra);background:var(--terra-tint)}
+.callout b{display:block;font-size:14.5px;font-weight:700;margin-bottom:4px}
+.callout p,.callout span{font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.callout p + p{margin-top:6px}
+.alert{margin:32px 0 0;padding:24px 28px;border:1px solid var(--terra);border-left:4px solid var(--terra);border-radius:var(--radius);background:var(--surface)}
+.alert-kicker{font-size:11.5px;font-weight:700;color:var(--terra-2);letter-spacing:.08em;margin-bottom:6px}
+.alert h3{font-size:20px;font-weight:700;letter-spacing:-0.02em;margin-bottom:14px}
+.alert-list{list-style:none;display:grid;gap:14px}
+.alert-list li{padding-top:14px;border-top:1px solid var(--line);font-size:15px;line-height:1.65}
+.alert-list li:first-child{padding-top:0;border-top:0}
+.alert-list b{display:block;font-weight:700;margin-bottom:2px}
+.alert-list span{color:var(--ink-2);font-size:14.5px}
+.alert-list mark{background:var(--terra-tint);color:var(--terra-2);padding:0 2px;border-radius:2px;font-weight:600}
+@media (max-width:640px){.alert{padding:20px 18px}}
+
+/* figures / svg */
+.fig{margin:24px 0 8px}
+.svg-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);padding:8px;-webkit-overflow-scrolling:touch}
+svg.diagram{width:100%;height:auto;min-width:960px}
+svg.diagram text{font-family:inherit;letter-spacing:-0.01em}
+.d-t{font-size:14px;font-weight:700;fill:var(--ink)}
+.d-t2{font-size:16px;font-weight:700;fill:var(--ink)}
+.d-s{font-size:11.5px;fill:var(--muted)}
+.d-n{font-size:11px;font-weight:700;fill:var(--green);letter-spacing:.04em}
+.d-l{font-size:12px;fill:var(--ink-2)}
+.figcap{font-size:13px;color:var(--muted);line-height:1.6;margin-top:10px;max-width:80ch}
+
+/* chips / badges / buttons */
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chipbtn{min-height:44px;padding:0 16px;border:1px solid var(--line-2);border-radius:6px;background:var(--surface);font-size:14px;font-weight:600;color:var(--ink-2);cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background .15s ease,border-color .15s ease,color .15s ease}
+.chipbtn:hover{border-color:var(--ink);color:var(--ink)}
+.chipbtn[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.chipbtn small{font-size:12px;font-weight:500;opacity:.75;font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;min-height:30px;padding:0 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-size:13px;color:var(--ink-2);white-space:nowrap}
+.tag{display:inline-flex;align-items:center;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700;white-space:nowrap;line-height:1.5}
+.tag-ess{background:var(--green-tint);color:var(--green)}
+.tag-2nd{background:var(--surface-2);color:var(--muted)}
+.tag-warn{background:var(--terra-tint);color:var(--terra-2)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border:1px solid var(--green);border-radius:var(--radius);background:var(--green);color:#fff;font-size:14.5px;font-weight:600;cursor:pointer;transition:background .15s ease,transform .08s ease,border-color .15s ease;white-space:nowrap}
+.btn:hover{background:var(--green-2)}
+.btn:active{transform:scale(.98)}
+.btn svg{width:16px;height:16px;flex:0 0 auto}
+.btn--ghost{background:var(--surface);color:var(--ink);border-color:var(--line-2)}
+.btn--ghost:hover{background:var(--surface-2)}
+.btn--sm{min-height:38px;padding:0 14px;font-size:13.5px}
+.btn.is-copied{background:var(--terra);border-color:var(--terra);color:#fff}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+/* copy blocks */
+.copyblock{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:20px 22px;font-family:inherit;font-size:14.5px;line-height:1.75;color:var(--ink);white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;margin:0}
+.copybar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.copybar h3{font-size:16px;font-weight:700}
+.copybar span{font-size:13px;color:var(--muted)}
+
+/* checklist */
+.check-summary{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;padding:16px 20px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin:16px 0 24px}
+.cs-label{display:block;font-size:12px;color:var(--muted);font-weight:600}
+.check-summary strong{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-0.02em}
+.cs-bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.cs-fill{display:block;height:100%;width:0;background:var(--green);border-radius:4px;transition:width .25s ease}
+.phase{border:1px solid var(--line);border-radius:var(--radius);background:var(--surface);margin-top:16px;overflow:hidden}
+.phase-head{display:flex;align-items:baseline;gap:12px;padding:16px 20px;background:var(--surface-2);border-bottom:1px solid var(--line)}
+.phase-head .ph-num{font-size:12px;font-weight:700;color:var(--terra);letter-spacing:.05em;font-variant-numeric:tabular-nums}
+.phase-head h3{font-size:16px;font-weight:700;letter-spacing:-0.01em}
+.phase-head p{font-size:13px;color:var(--muted);margin-left:auto;text-align:right}
+@media (max-width:640px){.phase-head{flex-wrap:wrap;gap:4px 10px;padding:14px 16px}.phase-head p{margin-left:0;width:100%;text-align:left}}
+.checklist{list-style:none}
+.checklist li{border-bottom:1px solid var(--line)}
+.checklist li:last-child{border-bottom:0}
+.checklist label{display:flex;gap:12px;align-items:flex-start;padding:11px 20px;min-height:44px;cursor:pointer;font-size:15px;line-height:1.55}
+.checklist label:hover{background:#FBFAF7}
+.checklist input.chk{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:22px;height:22px;margin:1px 0 0;border:1.5px solid var(--line-2);border-radius:6px;background:var(--surface);cursor:pointer;display:grid;place-content:center;transition:background .15s ease,border-color .15s ease}
+.checklist input.chk::after{content:"";width:10px;height:6px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.checklist input.chk:checked{background:var(--green);border-color:var(--green)}
+.checklist input.chk:checked::after{opacity:1}
+.checklist input.chk:checked + span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--line-2)}
+.checklist .chk-sub{display:block;font-size:13px;color:var(--muted);line-height:1.5;margin-top:1px}
+
+/* 5 answers */
+.qa{list-style:none;display:grid;gap:0}
+.qa-item{display:grid;grid-template-columns:72px 1fr;gap:0 20px;padding:28px 0;border-top:1px solid var(--line)}
+.qa-item:first-child{border-top:1px solid var(--ink)}
+.qa-item:last-child{border-bottom:1px solid var(--line)}
+.qa-num{font-size:15px;font-weight:700;color:var(--terra);letter-spacing:.03em;font-variant-numeric:tabular-nums;padding-top:3px}
+.qa-body h3{font-size:20px;font-weight:700;letter-spacing:-0.02em;line-height:1.35;margin-bottom:8px}
+.qa-body > p{font-size:15px;color:var(--ink-2);line-height:1.7;max-width:74ch}
+@media (max-width:640px){.qa-item{grid-template-columns:1fr;gap:6px;padding:22px 0}}
+.tracks{list-style:none;display:grid;gap:0;margin-top:14px;border-top:1px solid var(--line)}
+.track{display:grid;grid-template-columns:84px 1fr;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.track-num{font-size:12.5px;font-weight:700;color:var(--green);letter-spacing:.04em}
+.track b{display:block;font-size:16px;font-weight:700;letter-spacing:-0.01em}
+.track p{font-size:14px;color:var(--muted);line-height:1.6;margin-top:2px}
+.tl{list-style:none;display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:14px;border-top:1px solid var(--ink)}
+.tl li{padding:14px 18px 4px 0;border-right:1px solid var(--line);padding-right:18px}
+.tl li:last-child{border-right:0}
+.tl li + li{padding-left:18px}
+.tl-when{display:block;font-size:12px;font-weight:700;color:var(--terra-2);letter-spacing:.03em;margin-bottom:4px}
+.tl b{display:block;font-size:15px;font-weight:700;line-height:1.4;margin-bottom:6px}
+.tl ul{list-style:none;display:grid;gap:5px}
+.tl ul li{padding:0;border:0;margin:0;font-size:13.5px;line-height:1.55;color:var(--ink-2);position:relative;padding-left:11px}
+.tl ul li + li{padding-left:11px}
+.tl ul li::before{content:"";position:absolute;left:0;top:.78em;width:5px;height:1px;background:var(--muted)}
+@media (max-width:860px){.tl{grid-template-columns:1fr 1fr}.tl li:nth-child(2){border-right:0}.tl li:nth-child(3){padding-left:0;border-top:1px solid var(--line);margin-top:8px}.tl li:nth-child(4){border-top:1px solid var(--line);margin-top:8px}}
+@media (max-width:540px){.tl{grid-template-columns:1fr}.tl li{border-right:0;padding-left:0!important;border-top:1px solid var(--line);padding-top:12px;margin-top:0}.tl li:first-child{border-top:0}}
+.verdict{margin-top:16px;padding:22px 24px;border-radius:var(--radius);background:var(--green);color:#fff}
+.verdict-big{font-size:20px;font-weight:700;letter-spacing:-0.02em;line-height:1.4;margin-bottom:6px}
+.verdict-big span{color:#F0B9A6}
+.verdict p{font-size:14px;line-height:1.65;color:#D3E1D9;max-width:70ch}
+.minidev{margin-top:16px;padding:20px 24px;border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)}
+.minidev-title{font-size:15px;font-weight:700;margin-bottom:10px}
+.minidev .numlist li{padding-top:2px}
+.minidev-rest{margin-top:14px;padding-top:14px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.65;color:var(--ink-2)}
+.minidev-rest b{color:var(--ink)}
+.q5-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;margin-top:14px}
+.q5-cell{border-top:1px solid var(--line);padding-top:12px}
+.q5-cell h4{font-size:14.5px;font-weight:700;margin-bottom:6px}
+.q5-cell .clean li{font-size:14px}
+@media (max-width:760px){.q5-grid{grid-template-columns:1fr}}
+
+/* link list */
+.links{list-style:none;border-top:1px solid var(--ink);margin-top:20px}
+.links li{display:grid;grid-template-columns:56px 1fr auto;gap:8px 18px;align-items:baseline;padding:14px 0;border-bottom:1px solid var(--line)}
+.links .lcode{font-size:12.5px;font-weight:700;color:var(--green);letter-spacing:.05em}
+.links b{font-size:16px;font-weight:700;letter-spacing:-0.01em}
+.links p{font-size:14px;color:var(--muted);line-height:1.55;margin-top:2px}
+.links a{font-size:13.5px;font-weight:600;white-space:nowrap}
+@media (max-width:640px){.links li{grid-template-columns:1fr;gap:4px}.links a{white-space:normal;word-break:break-all}}
+
+/* metrics */
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line);margin:16px 0}
+.metric{padding:16px 18px 16px 0;border-left:1px solid var(--line);padding-left:18px}
+.metric:first-child{border-left:0;padding-left:0}
+.metric span{display:block;font-size:12.5px;color:var(--muted);margin-bottom:2px}
+.metric b{display:block;font-size:24px;font-weight:700;letter-spacing:-0.02em;line-height:1.25;font-variant-numeric:tabular-nums}
+.metric small{display:block;font-size:12.5px;color:var(--muted);margin-top:2px}
+.metric.accent b{color:var(--terra-2)}
+@media (max-width:640px){.metrics{grid-template-columns:1fr 1fr}.metric{padding:14px 12px 14px 0}.metric:nth-child(odd){border-left:0;padding-left:0}}
+
+/* segmented bar */
+.seg{display:flex;height:36px;border-radius:6px;overflow:hidden;border:1px solid var(--line);background:var(--surface)}
+.seg span{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:700;color:#fff;white-space:nowrap;min-width:0;overflow:hidden}
+.seg .s1{background:var(--green)}
+.seg .s2{background:#4E7563}
+.seg .s3{background:#8AA695;color:var(--ink)}
+.seg-legend{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:8px;font-size:13px;color:var(--muted)}
+.seg-legend b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* tools */
+.tool{border:1px solid var(--line);border-radius:10px;background:var(--surface);padding:24px;margin-top:16px}
+.tool-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tool-head h3{font-size:18px;font-weight:700;letter-spacing:-0.015em}
+.tool-head p{font-size:13px;color:var(--muted)}
+.tool-split{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+@media (max-width:820px){.tool-split{grid-template-columns:1fr}.tool{padding:20px 18px}}
+.slider-row{display:grid;grid-template-columns:1fr auto;gap:2px 14px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.slider-row:last-child{border-bottom:0}
+.slider-row label{font-size:14px;font-weight:600}
+.slider-row .sr-val{font-size:14.5px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--green)}
+.slider-row input[type=range]{grid-column:1/-1;width:100%;height:28px;margin:2px 0 0;accent-color:var(--green);cursor:pointer}
+.slider-row .sr-sub{grid-column:1/-1;font-size:12px;color:var(--muted)}
+.field{display:inline-flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.field input{min-height:44px;width:150px;padding:0 12px;border:1px solid var(--line-2);border-radius:var(--radius);background:var(--surface);font:inherit;font-size:15px;font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;text-align:right}
+.field input:focus-visible{outline:2px solid var(--green);outline-offset:1px}
+.result-box{margin-top:14px;padding:16px 18px;border-radius:var(--radius);background:var(--green-tint);border:1px solid #CBDCD2}
+.result-box .rb-label{font-size:12px;font-weight:700;color:var(--green);letter-spacing:.05em;display:block;margin-bottom:2px}
+.result-box .rb-big{font-size:24px;font-weight:700;letter-spacing:-0.02em;line-height:1.3;font-variant-numeric:tabular-nums}
+.result-box .rb-sub{font-size:13.5px;color:var(--ink-2);margin-top:2px;line-height:1.55}
+.result-box.state-miss{background:var(--terra-tint);border-color:#EFC7B8}
+.result-box.state-miss .rb-label{color:var(--terra-2)}
+.result-box.state-pref{background:var(--green);border-color:var(--green);color:#fff}
+.result-box.state-pref .rb-label{color:#C6D9CE}
+.result-box.state-pref .rb-sub{color:#D6E3DB}
+.result-box.state-miss .rb-big,.result-box.state-pref .rb-big{color:inherit}
+.meter{position:relative;height:8px;border-radius:4px;background:var(--line);margin:12px 0 6px}
+.meter-fill{height:100%;width:0;border-radius:4px;background:var(--green);transition:width .2s ease}
+.meter-tick{position:absolute;top:-3px;width:2px;height:14px;background:var(--ink);border-radius:1px}
+.meter-labels{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.grade-badge{display:inline-flex;align-items:center;min-height:32px;padding:0 12px;border-radius:6px;font-size:14px;font-weight:700;background:var(--green);color:#fff}
+.grade-badge.g-mid{background:#4E7563}
+.grade-badge.g-low{background:var(--surface-2);color:var(--ink)}
+.grade-badge.g-hold{background:var(--terra);color:#fff}
+.grade-legend{list-style:none;display:grid;gap:6px;margin-top:14px}
+.grade-legend li{display:flex;justify-content:space-between;gap:12px;padding:8px 12px;border:1px solid var(--line);border-radius:6px;font-size:13.5px;color:var(--muted)}
+.grade-legend li.is-on{border-color:var(--green);background:var(--green-tint);color:var(--ink);font-weight:600}
+.grade-legend b{font-variant-numeric:tabular-nums}
+.table-mini{min-width:0;font-size:13.5px}
+.table-mini th,.table-mini td{padding:8px 12px}
+
+/* screens */
+.screen-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.screen-count{margin-left:auto;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+tr.manual-row td{background:#FBFAF7}
+.manual-chk{appearance:none;-webkit-appearance:none;width:20px;height:20px;border:1.5px solid var(--line-2);border-radius:5px;background:var(--surface);cursor:pointer;display:grid;place-content:center;vertical-align:middle}
+.manual-chk::after{content:"";width:9px;height:5px;border-left:2px solid #fff;border-bottom:2px solid #fff;transform:rotate(-45deg) translate(1px,-1px);opacity:0}
+.manual-chk:checked{background:var(--terra);border-color:var(--terra)}
+.manual-chk:checked::after{opacity:1}
+td.chk-cell{text-align:center;width:64px}
+.group-title{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:26px 0 8px}
+.group-title h3{font-size:17px;font-weight:700}
+.group-title span{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* timeline (alert steps) */
+.tline{list-style:none;display:grid;grid-template-columns:repeat(8,1fr);margin-top:16px;border-top:2px solid var(--ink);padding-top:0}
+.tline li{position:relative;padding:16px 10px 0 0;font-size:13px;line-height:1.5}
+.tline li::before{content:"";position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:var(--surface);border:2px solid var(--green)}
+.tline li.is-warn::before{border-color:var(--terra);background:var(--terra)}
+.tline li.is-end::before{border-color:var(--terra);background:var(--terra)}
+.tline .td-day{display:block;font-size:11.5px;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;letter-spacing:.02em;margin-bottom:2px}
+.tline li.is-warn .td-day,.tline li.is-end .td-day{color:var(--terra-2)}
+.tline .td-t{display:block;font-weight:600;color:var(--ink);font-size:13px}
+@media (max-width:900px){.tline{grid-template-columns:repeat(4,1fr);row-gap:18px}}
+@media (max-width:560px){.tline{grid-template-columns:1fr 1fr}}
+
+/* mini pill row */
+.coupon-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0 28px;border-top:1px solid var(--line)}
+.coupon-grid div{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.5}
+.coupon-grid b{font-weight:600}
+.coupon-grid span{color:var(--muted);grid-column:1/-1;font-size:12.5px}
+.coupon-grid em{font-style:normal;font-weight:700;color:var(--green);font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (max-width:820px){.coupon-grid{grid-template-columns:1fr}}
+
+/* footer */
+.foot{border-top:1px solid var(--line);background:var(--surface-2)}
+.foot-in{max-width:1120px;margin:0 auto;padding:28px 24px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;font-size:13px;color:var(--muted);line-height:1.6}
+.foot-in b{color:var(--ink);font-weight:600}
+@media (max-width:640px){.foot-in{padding:24px 16px}}
+
+/* print */
+@media print{
+  .topbar,.viewtabs,.btn,.chipbtn,#check-reset{display:none!important}
+  body{background:#fff}
+  .view[hidden]{display:block!important}
+  .sec{page-break-inside:avoid}
+  .svg-scroll{overflow:visible}
+  svg.diagram{min-width:0}
+}
+</style>
+</head>
+<body>
+<a class="sr-only" href="#view-1">본문으로 건너뛰기</a>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 20h18L12 4 3 20z"/><path d="M12 4v7l4.5 9"/></svg>
+      <span>땡큐캠핑 <em>통합 마케팅 · 서포터즈 실행 워크플로우</em></span>
+    </div>
+    <div class="top-progress" aria-live="polite">
+      <span class="tp-text">실행 체크 <strong id="tp-count">0 / 0</strong></span>
+      <span class="tp-track" aria-hidden="true"><span class="tp-fill" id="tp-fill"></span></span>
+    </div>
+  </div>
+</header>
+
+<nav class="viewtabs" aria-label="보기 전환">
+  <div class="viewtabs-in" role="tablist" aria-label="워크플로우 5개 보기">
+    <button class="viewtab" role="tab" id="tab-1" data-view="view-1" aria-controls="view-1" aria-selected="true"><span class="vnum">01</span>전체 그림 · 오늘 할 일</button>
+    <button class="viewtab" role="tab" id="tab-2" data-view="view-2" aria-controls="view-2" aria-selected="false" tabindex="-1"><span class="vnum">02</span>서포터즈 17섹션 전체</button>
+    <button class="viewtab" role="tab" id="tab-3" data-view="view-3" aria-controls="view-3" aria-selected="false" tabindex="-1"><span class="vnum">03</span>포천 유식물원 1호 모델</button>
+    <button class="viewtab" role="tab" id="tab-4" data-view="view-4" aria-controls="view-4" aria-selected="false" tabindex="-1"><span class="vnum">04</span>프리미엄 제안 · 영업 4곳</button>
+    <button class="viewtab" role="tab" id="tab-5" data-view="view-5" aria-controls="view-5" aria-selected="false" tabindex="-1"><span class="vnum">05</span>의사결정 · 복사 문구함</button>
+  </div>
+</nav>
+
+<main>
+<div class="hero">
+  <p class="eyebrow">THANKQ CAMPING · INTEGRATED MARKETING WORKFLOW · 2026.12</p>
+  <h1>땡큐캠핑 통합 마케팅 ·<br>서포터즈 실행 워크플로우</h1>
+  <p class="lead">12월 22일 캠핑사업팀에 올라온 문서 5개를 하나로 엮었습니다. 첫 화면에서 결론과 오늘 할 일을 보고, 위 탭에서 서포터즈 17개 섹션 원문·포천 유식물원 1호 모델·프리미엄 제안서·복붙용 문구까지 차례로 확인하세요.</p>
+  <div class="params">
+    <div class="param"><b>3트랙</b><span>포천 1호 검증 → 서포터즈 파일럿 → 영업 4곳 확장</span></div>
+    <div class="param"><b>30곳 · 100명</b><span>수도권 캠핑장 30곳 · 서포터즈 100명 (인스타 40 / 블로그 40 / 유튜브 20)</span></div>
+    <div class="param"><b>최소 개발 2개</b><span>예약 추적 링크(UTM) · 서포터즈 방문기 영역 분리</span></div>
+    <div class="param"><b>월요일 숫자 3개</b><span>예약률 · RevPAS · 추적 링크 전환 매출</span></div>
+  </div>
+</div>
+
+<!-- ============ TAB 1 ============ -->
+<section class="view" id="view-1" role="tabpanel" aria-labelledby="tab-1">
+
+  <section class="sec" id="q5" aria-labelledby="q5-title">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">핵심</span><span class="sec-tag">5문 5답 요약</span></p>
+      <h2 id="q5-title">한눈에 보는 실행 요약</h2>
+      <p class="sec-desc">문서 5개를 합친 결론입니다. “다 개발하고 크게 벌리지 말고, 3개월은 작게·수동으로 검증부터.”</p>
+    </header>
+
+    <ol class="qa">
+      <li class="qa-item">
+        <div class="qa-num">Q1</div>
+        <div class="qa-body">
+          <h3>종합적으로 어떻게 실행할지 — 3트랙 순서</h3>
+          <p>한 번에 전국으로 벌리지 않고, 세 트랙을 순서대로 붙입니다.</p>
+          <ol class="tracks">
+            <li class="track"><span class="track-num">1트랙</span><div><b>포천 유식물원 1호 검증</b><p>1호 성공사례를 먼저 만들어 실제 매출 증가 숫자를 만듭니다.</p></div></li>
+            <li class="track"><span class="track-num">2트랙</span><div><b>수도권 30곳 · 서포터즈 100명 파일럿</b><p>3개월 동안 후기 200~250건을 쌓아 무료 홍보 엔진을 검증합니다.</p></div></li>
+            <li class="track"><span class="track-num">3트랙</span><div><b>영업 4곳 확장 (TQ_m71 · TQ_71)</b><p>1트랙 결과물인 홈페이지 샘플·제안서와 12/22 영업 후보 4곳을 묶어 신규 캠핑장을 데려옵니다.</p></div></li>
+          </ol>
+        </div>
+      </li>
+
+      <li class="qa-item">
+        <div class="qa-num">Q2</div>
+        <div class="qa-body">
+          <h3>당장 무엇을 해야 할지 — 타임라인</h3>
+          <ol class="tl">
+            <li>
+              <span class="tl-when">이번 주</span>
+              <b>범위 · 정합성 확정 4가지</b>
+              <ul>
+                <li>V사이트·F사이트 폐쇄 공지 정합성 (TQ_marketing vs TQ_71)</li>
+                <li>기존 도메인 yoogarden.com 소유권·작동 여부</li>
+                <li>3개월 파일럿: 수동 vs 최소 개발</li>
+                <li>월 70~90건 검수·독촉 담당 인력</li>
+              </ul>
+            </li>
+            <li>
+              <span class="tl-when">12월 말 ~ 1월 초</span>
+              <b>바로 움직일 일</b>
+              <ul>
+                <li>A급 <strong>함평 대동제 생태공원 오토캠핑장</strong> 먼저 확인 (함평군 산림공원과 061-320-2864)</li>
+                <li>포천 유식물원 현장 확인·촬영 계획</li>
+                <li>수도권 평일 공실 캠핑장 30곳 리스트 (포천 포함)</li>
+              </ul>
+            </li>
+            <li>
+              <span class="tl-when">1 ~ 2월</span>
+              <b>가동</b>
+              <ul>
+                <li>서포터즈 1기 100명 모집·선발 (인스타 40 · 블로그 40 · 유튜브 20)</li>
+                <li>2월 얼리버드·체험단 오픈</li>
+              </ul>
+            </li>
+            <li>
+              <span class="tl-when">3월</span>
+              <b>성과 판정</b>
+              <ul>
+                <li>3개월 KPI·매출 전환 점검 후 전국 확대 판정</li>
+                <li>영업 패키지 상품화 결정</li>
+              </ul>
+            </li>
+          </ol>
+        </div>
+      </li>
+
+      <li class="qa-item">
+        <div class="qa-num">Q3</div>
+        <div class="qa-body">
+          <h3>어떻게 할지 — 트랙별 실행 방식</h3>
+          <div class="table-wrap mt16">
+            <table class="tbl-key">
+              <thead><tr><th scope="col">트랙</th><th scope="col">실행 방식</th><th scope="col">근거 문서</th></tr></thead>
+              <tbody>
+                <tr><td>포천 유식물원</td><td>감성·자연 위주 브랜딩, 인스타 할인 비중 <strong>10% 이내</strong>, 예약률이 낮은 날짜만 <strong>D-day 탄력 할인(10~25%)</strong></td><td>TQ_marketing · TQ_71</td></tr>
+                <tr><td>서포터즈</td><td><strong>평일 공실 중심</strong> 제안(주말 강요 없음), 팔로워 수가 아니라 실제 조회수·도달률(인사이트 캡처)로 <strong>100점 심사</strong></td><td>TQ_Supporters</td></tr>
+                <tr><td>영업</td><td>“비어 있는 자리를 무료 홍보와 매출(RevPAS)로” 제안, 파트너십은 <strong>혼합형(월 기본 + 성과 연동) 추천</strong></td><td>TQ_m71 · 12/22 브리핑</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </li>
+
+      <li class="qa-item">
+        <div class="qa-num">Q4</div>
+        <div class="qa-body">
+          <h3>개발은 필요한지 — 명확한 결론</h3>
+          <div class="verdict">
+            <p class="verdict-big">초기 3개월 풀개발(32화면)은 <span>NO.</span></p>
+            <p>기획안의 32개 화면(회원 14 + 캠핑장 8 + 통합관리자 10)을 다 만들면 파일럿 시작 전에 일정과 비용이 먼저 나갑니다.</p>
+          </div>
+          <div class="minidev">
+            <p class="minidev-title">처음 3개월, 딱 2가지만 최소 선개발</p>
+            <ol class="numlist">
+              <li><b>서포터즈별·캠핑장별 예약 추적 링크(UTM)</b><span>실제 예약 매출을 세야 확대 여부를 판단할 수 있습니다.</span></li>
+              <li><b>일반 평점과 ‘서포터즈 방문기’ 후기 영역 분리</b><span>무료 숙박 후기가 일반 고객 평점에 섞이지 않게 따로 관리합니다.</span></li>
+            </ol>
+            <p class="minidev-rest"><b>나머지는 수동 검증 후 개발</b> — 신청·심사·D+7/12/14 알림·예약 제어는 구글폼·시트·기존 예약페이지로 3개월 먼저 굴려 보고, 먹히는 게 확인되면 그때 화면을 만듭니다.</p>
+          </div>
+        </div>
+      </li>
+
+      <li class="qa-item">
+        <div class="qa-num">Q5</div>
+        <div class="qa-body">
+          <h3>어떻게 관리할지 — 운영 루틴 &amp; 합격 KPI</h3>
+          <div class="q5-grid">
+            <div class="q5-cell">
+              <h4>매주 월요일 숫자 3개</h4>
+              <ul class="clean">
+                <li>주중·주말 <b>예약률</b></li>
+                <li><b>RevPAS</b> (판매 가능 사이트당 실질 매출)</li>
+                <li>추적 링크 경유 <b>예약 매출</b></li>
+              </ul>
+            </div>
+            <div class="q5-cell">
+              <h4>주간 고정 루틴</h4>
+              <ul class="clean">
+                <li><b>월</b> 성과 분석 · <b>화</b> 공실·탄력 할인 조정 · <b>수</b> 정기 콘텐츠</li>
+                <li><b>목</b> 주말 마감임박 특가 · <b>금~일</b> 현장·반응 체크</li>
+              </ul>
+            </div>
+            <div class="q5-cell">
+              <h4>서포터즈 먹튀 차단 룰</h4>
+              <ul class="clean">
+                <li><b>직전 방문 후기 승인 전 다음 예약 금지</b></li>
+                <li>퇴실 후 D+7·12·14 알림 → <b>D+14 경고</b> → <b>D+21 박탈</b> (노쇼·양도·경고 3회 즉시 박탈)</li>
+              </ul>
+            </div>
+            <div class="q5-cell">
+              <h4>확대 합격선</h4>
+              <ul class="clean">
+                <li>월 활동률 <b>70%↑</b> · 기한 내 제출 <b>90%↑</b></li>
+                <li>캠핑장 재참여 의향 <b>80%↑</b> · 무단 미방문(노쇼) <b>2%↓</b></li>
+              </ul>
+            </div>
+          </div>
+          <p class="note">핵심 한 줄 — 콘텐츠 개수보다 “실제로 예약 매출(RevPAS)이 얼마나 늘었는가” 하나만 끝까지 추적하면 방향이 흔들리지 않습니다.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <aside class="alert" role="note" aria-label="실무 착수 전 정합성 경고">
+    <p class="alert-kicker">실무 착수 전 · 꼭 확인할 정합성 경고</p>
+    <h3>홍보·촬영 전에 현장 확인부터</h3>
+    <ol class="alert-list">
+      <li>
+        <b>V데크 — 계획안에는 홍보 강점, 홈페이지 공지에는 폐쇄</b>
+        <span>TQ_marketing은 <strong>V데크(노키즈존·성인 2인)</strong>를 홍보 강점으로 언급하지만, 실물 샘플 TQ_71의 안내 공지에는 <mark>2024년 10월 31일부로 F사이트(나홀로존)·V사이트(데크)·3개수대가 폐쇄</mark>로 표기되어 있습니다. 홍보·촬영 전 현장 확인이 필수입니다.</span>
+      </li>
+      <li>
+        <b>기존 도메인 www.yoogarden.com</b>
+        <span>TQ_marketing에 언급된 기존 도메인의 소유권과 작동 여부를 사전에 점검해야 합니다.</span>
+      </li>
+    </ol>
+  </aside>
+
+  <section class="sec" id="map" aria-labelledby="map-title">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">맵</span><span class="sec-tag">원본 5개 문서 연결</span></p>
+      <h2 id="map-title">문서 5개는 하나의 통합 전략 세트입니다</h2>
+      <p class="sec-desc">영업 타깃 발굴부터 제안·진단, 홈페이지·마케팅·서포터즈 실행, 그리고 단일 전환 허브까지. 모든 유입이 땡큐캠핑 예약페이지로 모이고 RevPAS로 성과를 재는 구조입니다.</p>
+    </header>
+
+    <figure class="fig">
+      <div class="svg-scroll">
+        <svg class="diagram" viewBox="0 0 960 384" role="img" aria-labelledby="mapTitle mapDesc">
+          <title id="mapTitle">원본 5개 문서 연결 맵</title>
+          <desc id="mapDesc">영업 타깃 발굴(12/22 영업 브리핑 후보 4곳)에서 1차 제안·진단(TQ_m71)으로 이어지고, 홈페이지 구축(TQ_71) · 통합 마케팅·할인·CRM(TQ_marketing) · 서포터즈 무료 홍보(TQ_Supporters) 세 갈래 실행을 거쳐, 단일 전환 허브인 땡큐캠핑 예약페이지(RevPAS 성과 측정)로 모이는 흐름.</desc>
+          <defs>
+            <marker id="m-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5" fill="none" stroke="#6B716C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+            <marker id="m-arr-w" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+
+          <!-- connectors -->
+          <path d="M340 56 H612" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#m-arr)"/>
+          <path d="M730 92 V132" fill="none" stroke="#6B716C" stroke-width="1.5"/>
+          <path d="M152 132 H808" fill="none" stroke="#6B716C" stroke-width="1.5"/>
+          <path d="M152 132 V162" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#m-arr)"/>
+          <path d="M480 132 V162" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#m-arr)"/>
+          <path d="M808 132 V162" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#m-arr)"/>
+          <path d="M152 256 V276" fill="none" stroke="#6B716C" stroke-width="1.5"/>
+          <path d="M808 256 V276" fill="none" stroke="#6B716C" stroke-width="1.5"/>
+          <path d="M152 276 H808" fill="none" stroke="#6B716C" stroke-width="1.5"/>
+          <path d="M480 256 V294" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#m-arr)"/>
+
+          <!-- step labels on connectors -->
+          <rect x="440" y="34" width="80" height="22" rx="4" fill="#FFFFFF"/>
+          <text x="480" y="49" text-anchor="middle" class="d-s">제안·진단</text>
+          <rect x="612" y="100" width="110" height="22" rx="4" fill="#FFFFFF"/>
+          <text x="667" y="115" text-anchor="middle" class="d-s">3개 실행 트랙</text>
+          <rect x="440" y="266" width="80" height="22" rx="4" fill="#FFFFFF"/>
+          <text x="480" y="281" text-anchor="middle" class="d-s">유입·성과</text>
+
+          <!-- top A -->
+          <rect x="120" y="20" width="220" height="72" rx="6" fill="#FFFFFF" stroke="#1F2421" stroke-width="1.2"/>
+          <text x="136" y="44" class="d-n">발굴</text>
+          <text x="136" y="64" class="d-t">영업 타깃 발굴</text>
+          <text x="136" y="81" class="d-s">12/22 영업 브리핑 · 후보 4곳</text>
+
+          <!-- top B -->
+          <rect x="620" y="20" width="220" height="72" rx="6" fill="#FFFFFF" stroke="#1F2421" stroke-width="1.2"/>
+          <text x="636" y="44" class="d-n">제안</text>
+          <text x="636" y="64" class="d-t">1차 제안 · 진단</text>
+          <text x="636" y="81" class="d-s">TQ_m71 · 프리미엄 제안서</text>
+
+          <!-- middle 3 -->
+          <rect x="24" y="168" width="256" height="88" rx="6" fill="#FFFFFF" stroke="#CFC9C0" stroke-width="1"/>
+          <text x="40" y="190" class="d-n">홈페이지</text>
+          <text x="40" y="211" class="d-t">TQ_71 · 홈페이지 구축</text>
+          <text x="40" y="229" class="d-s">포천 유식물원 실물 샘플</text>
+          <text x="40" y="245" class="d-s">검색 노출 기반 확보</text>
+
+          <rect x="352" y="168" width="256" height="88" rx="6" fill="#FFFFFF" stroke="#CFC9C0" stroke-width="1"/>
+          <text x="368" y="190" class="d-n">마케팅</text>
+          <text x="368" y="211" class="d-t">TQ_marketing · 통합 운영</text>
+          <text x="368" y="229" class="d-s">할인쿠폰 · 탄력 할인 · CRM</text>
+          <text x="368" y="245" class="d-s">포천 유식물원 1호 플래그십</text>
+
+          <rect x="680" y="168" width="256" height="88" rx="6" fill="#FFFFFF" stroke="#CFC9C0" stroke-width="1"/>
+          <text x="696" y="190" class="d-n">서포터즈</text>
+          <text x="696" y="211" class="d-t">TQ_Supporters · 무료 홍보</text>
+          <text x="696" y="229" class="d-s">서포터즈 100명 콘텐츠 생산</text>
+          <text x="696" y="245" class="d-s">수도권 30곳 · 3개월 파일럿</text>
+
+          <!-- bottom hub -->
+          <rect x="180" y="298" width="600" height="68" rx="8" fill="#234E3D"/>
+          <text x="480" y="326" text-anchor="middle" class="d-t2" style="fill:#FFFFFF">단일 전환 허브 — 땡큐캠핑 예약페이지</text>
+          <text x="480" y="348" text-anchor="middle" class="d-s" style="fill:#C6D9CE">유입경로(UTM) 추적 · RevPAS 성과 측정 · 후기·고객 데이터 재유입</text>
+        </svg>
+      </div>
+      <figcaption class="figcap">모든 외부·내부 채널의 최종 목적지는 땡큐캠핑 예약페이지 하나입니다. 확보된 후기·사진·고객 데이터가 다시 유입으로 돌아오는 선순환을 만듭니다.</figcaption>
+    </figure>
+
+    <ul class="links" aria-label="원본 5개 문서 바로가기">
+      <li><span class="lcode">A</span><div><b>TQ_Supporters · 공식 서포터즈 운영 기획안 (17섹션)</b><p>무료 사이트를 후기 콘텐츠로 바꾸는 3개월 파일럿 운영 설계. → 탭 02에 전체 수록</p></div><a href="https://dolfkang-ops.github.io/TQ_Supporters/" target="_blank" rel="noopener">원문 보기 ↗</a></li>
+      <li><span class="lcode">B</span><div><b>TQ_marketing · 포천 유식물원 활성화·통합 마케팅 운영계획안</b><p>1호 플래그십 캠핑장의 홈페이지·SEO·SNS·할인·CRM 실행 계획. → 탭 03</p></div><a href="https://dolfkang-ops.github.io/TQ_marketing/" target="_blank" rel="noopener">원문 보기 ↗</a></li>
+      <li><span class="lcode">C</span><div><b>TQ_m71 · 프리미엄 캠핑장 통합 마케팅 초기 제안서</b><p>대외 영업·제휴용 표준 템플릿. 4가지 파트너십 모델과 R&amp;R, 무료 진단 8항목. → 탭 04</p></div><a href="https://dolfkang-ops.github.io/TQ_m71/" target="_blank" rel="noopener">원문 보기 ↗</a></li>
+      <li><span class="lcode">D</span><div><b>TQ_71 · 포천 유식물원 홈페이지 실물 샘플 (cseq 71)</b><p>사이트 규격·요금·시설·후기 612건·실사 777장이 담긴 실물 홈페이지. → 탭 03</p></div><a href="https://dolfkang-ops.github.io/TQ_71/" target="_blank" rel="noopener">원문 보기 ↗</a></li>
+      <li><span class="lcode">E</span><div><b>12월 22일 땡큐캠핑 영업 브리핑 (ChatGPT 공유)</b><p>신규 영업 후보 3건 + 기존 정보 보강 1건. A급 함평 대동제가 최우선. → 탭 04</p></div><a href="https://chatgpt.com/s/t_6b29e0b2ebc881919c07c9d5f374990f" target="_blank" rel="noopener">원문 보기 ↗</a></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="todo" aria-labelledby="todo-title">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">실행</span><span class="sec-tag">실무 체크리스트 · 자동 저장</span></p>
+      <h2 id="todo-title">전형민 님 실무 실행 체크리스트</h2>
+      <p class="sec-desc">Phase 0 범위·정합성 확정부터 Phase 3 확대 판정까지. 체크한 내용은 이 브라우저에 자동 저장되고, 상단 진행률 바에 바로 반영됩니다.</p>
+    </header>
+
+    <div class="check-summary" aria-live="polite">
+      <div><span class="cs-label">실행 체크리스트 완료</span><strong id="cs-count">0 / 0</strong></div>
+      <div class="cs-bar" aria-hidden="true"><span class="cs-fill" id="cs-fill"></span></div>
+      <button type="button" class="btn btn--ghost btn--sm" id="check-reset">초기화</button>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="ph-num">PHASE 0</span><h3>범위 확정 · 현장 정합성 확인</h3><p>이번 주</p></div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" class="chk" data-id="p0a"><span>V사이트(데크)·F사이트(나홀로존)·3개수대 폐쇄 공지와 TQ_marketing 내용 정합성 — 대표님/팀에 확인</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p0b"><span>기존 도메인 www.yoogarden.com 소유권·작동 여부 점검</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p0c"><span>3개월 파일럿 범위 확정 — 32화면 풀개발 대신 ‘최소 개발 2개 + 나머지 수동’으로 합의</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p0d"><span>월 70~90건 검수·D+7/12/14 알림 담당 인력 확정</span></label></li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="ph-num">PHASE 1</span><h3>포천 유식물원 1호 세팅 &amp; 영업 4곳 연락 준비</h3><p>12월 말 ~ 1월 초</p></div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" class="chk" data-id="p1a"><span>함평 대동제 생태공원 오토캠핑장 — 함평군 산림공원과 061-320-2864로 예약 시스템 선정 여부 확인 (A급)<span class="chk-sub">2026.12~2027.01 개장 예정 · 위탁기간 5년 · 예약 시스템·QR 입실 제안</span></span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p1b"><span>파주 통일동산 캠핑장 — 민간위탁 운영자 선정 일정 확인 (B)</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p1c"><span>영월 동강오토캠핑장 — 신규 수탁사 대상 예약 시스템 제안 준비 (B)</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p1d"><span>파주 공릉 키즈캠핑랜드 — 66면 조성계획 추가 확인 (C)</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p1e"><span>포천 유식물원 현장 확인·촬영 계획 (V사이트 등 실제 운영 여부 포함)</span></label></li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="ph-num">PHASE 2</span><h3>서포터즈 30곳 · 100명 파일럿</h3><p>1 ~ 2월</p></div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" class="chk" data-id="p2a"><span>수도권 평일 공실 캠핑장 30곳 섭외 리스트 만들기 (포천 유식물원 포함)</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p2b"><span>서포터즈 1기 100명 모집공고 게시 — 인스타 40 · 블로그 40 · 유튜브 20</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p2c"><span>예약 추적 링크(UTM) 최소 개발 착수 — 서포터즈별·캠핑장별</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p2d"><span>‘서포터즈 방문기’ 후기 영역 분리 최소 개발 착수</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p2e"><span>2월 얼리버드·체험단 오픈 및 1기 100명 선발 완료</span></label></li>
+      </ul>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="ph-num">PHASE 3</span><h3>월간 검증 · 확대 판정</h3><p>3월</p></div>
+      <ul class="checklist">
+        <li><label><input type="checkbox" class="chk" data-id="p3a"><span>매주 월요일 숫자 3개 점검 — 예약률 · RevPAS · 추적 링크 전환 매출</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p3b"><span>3개월 KPI 점검 — 활동률 70%↑ · 기한 내 제출 90%↑ · 재참여 80%↑ · 노쇼 2%↓</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p3c"><span>3개월 성과 리포트 작성 (전년 동기·동일 요일 기준)</span></label></li>
+        <li><label><input type="checkbox" class="chk" data-id="p3d"><span>전국 확대 / 영업 패키지 상품화 판정</span></label></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="btn-row mt32">
+    <button type="button" class="btn js-goto" data-goto="view-2">서포터즈 17섹션 원문 보기 →</button>
+    <button type="button" class="btn btn--ghost js-goto" data-goto="view-5">바로 복사할 문구 3종 보기</button>
+  </div>
+</section>
+
+<!-- ============ TAB 2 ============ -->
+<section class="view" id="view-2" role="tabpanel" aria-labelledby="tab-2" hidden>
+
+  <section class="sec" id="s01" aria-labelledby="s01-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 01</span><span class="sec-tag">TQ_Supporters · 사업 개요</span></p>
+      <h2 id="s01-t">사업 개요</h2>
+    </header>
+    <div class="prose">
+      <p>땡큐캠핑의 서포터즈 사업은 캠핑장이 제공하는 무료 숙박 기회를 활용해 지속적으로 온라인 홍보 콘텐츠를 생산하고, 이를 통해 캠핑장의 인지도와 예약률을 높이는 마케팅 서비스입니다.</p>
+      <p>이 사업을 땡큐캠핑의 제휴 캠핑장 확대 및 기존 제휴 캠핑장의 이탈 방지를 위한 핵심 마케팅 서비스로 발전시키는 것을 추천합니다. 일반적인 일회성 체험단과 달리 서포터즈가 직접 캠핑장을 검색하고 예약하며, 콘텐츠 등록과 활동 실적까지 플랫폼에서 관리하는 <strong>상시 운영 방식</strong>이 중요합니다.</p>
+    </div>
+    <div class="table-wrap mt24">
+      <table class="tbl-key">
+        <thead><tr><th scope="col">구분</th><th scope="col">주요 내용</th></tr></thead>
+        <tbody>
+          <tr><td>서비스명</td><td>땡큐캠핑 공식 서포터즈 (ThankQ Camping Supporters)</td></tr>
+          <tr><td>모집 대상</td><td>땡큐캠핑 회원 중 SNS 콘텐츠 제작자</td></tr>
+          <tr><td>모집 분야</td><td>인스타그램 · 네이버 블로그 · 유튜브</td></tr>
+          <tr><td>참여 캠핑장</td><td>땡큐캠핑 제휴 캠핑장 중 참여 신청 업체</td></tr>
+          <tr><td>캠핑장 제공 혜택</td><td><strong>주 1회, 1사이트, 2박 3일 무료 제공</strong></td></tr>
+          <tr><td>서포터즈 혜택</td><td><strong>월 1회, 2박 3일 무료 캠핑</strong></td></tr>
+          <tr><td>활동 의무</td><td>캠핑장 방문 후 홍보 콘텐츠 제작 및 공유</td></tr>
+          <tr><td>콘텐츠 등록 기한</td><td><strong>퇴실일로부터 14일 이내</strong></td></tr>
+          <tr><td>콘텐츠 활용</td><td>땡큐캠핑 및 해당 캠핑장 홍보 채널</td></tr>
+          <tr><td>활동 기간</td><td><strong>6개월 단위 운영 및 재심사 권장</strong></td></tr>
+          <tr><td>운영 방식</td><td>플랫폼 기반 신청·심사·예약·활동관리</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="s02" aria-labelledby="s02-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 02</span><span class="sec-tag">TQ_Supporters · 사업 운영 구조</span></p>
+      <h2 id="s02-t">사업 운영 구조</h2>
+      <p class="sec-desc">캠핑장·서포터즈·땡큐캠핑·일반 캐퍼 4주체가 선순환하는 플랫폼 중심 마케팅 생태계입니다.</p>
+    </header>
+
+    <h3 class="sub">4주체 교환 구조 — 누가 무엇을 주고 무엇을 얻는가</h3>
+    <figure class="fig">
+      <div class="svg-scroll">
+        <svg class="diagram" viewBox="0 0 960 440" role="img" aria-labelledby="exTitle exDesc">
+          <title id="exTitle">4주체 교환 루프</title>
+          <desc id="exDesc">땡큐캠핑은 서포터즈에게 월 1회 2박 3일 무료 캠핑과 전용 예약 권한을 주고, 서포터즈는 SNS와 블로그, 유튜브에 후기 콘텐츠를 공개합니다. 일반 캐퍼는 콘텐츠를 열람하고 예약·방문하며, 제휴 캠핑장은 주 1회 1사이트를 2박 3일 무료로 제공합니다.</desc>
+          <defs>
+            <marker id="ex-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5" fill="none" stroke="#6B716C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+            <marker id="ex-arr-terra" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5" fill="none" stroke="#D95A3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+
+          <!-- arrows -->
+          <path d="M600 70 H792 Q800 70 800 78 V166" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#ex-arr)"/>
+          <path d="M800 262 V350 Q800 358 792 358 H604" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#ex-arr)"/>
+          <path d="M360 358 H168 Q160 358 160 350 V266" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#ex-arr)"/>
+          <path d="M160 170 V78 Q160 70 168 70 H356" fill="none" stroke="#D95A3A" stroke-width="1.75" marker-end="url(#ex-arr-terra)"/>
+
+          <!-- labels on masks -->
+          <rect x="612" y="38" width="176" height="24" rx="4" fill="#FFFFFF"/>
+          <text x="700" y="54" text-anchor="middle" class="d-l">월 1회 2박 3일 무료 캠핑</text>
+          <rect x="672" y="296" width="120" height="24" rx="4" fill="#FFFFFF"/>
+          <text x="732" y="312" text-anchor="middle" class="d-l">후기 콘텐츠 공개</text>
+          <rect x="180" y="324" width="160" height="24" rx="4" fill="#FFFFFF"/>
+          <text x="260" y="340" text-anchor="middle" class="d-l">열람 → 예약·방문</text>
+          <rect x="172" y="96" width="164" height="24" rx="4" fill="#FFFFFF"/>
+          <text x="254" y="112" text-anchor="middle" class="d-l">주 1사이트 무료 제공</text>
+
+          <!-- center caption -->
+          <text x="480" y="210" text-anchor="middle" class="d-s" style="font-size:13px;fill:#234E3D;font-weight:600">무료 사이트와 후기 콘텐츠,</text>
+          <text x="480" y="230" text-anchor="middle" class="d-s" style="font-size:13px;fill:#234E3D;font-weight:600">예약 매출이 한 바퀴 도는 구조</text>
+
+          <!-- hub -->
+          <rect x="360" y="24" width="240" height="92" rx="8" fill="#234E3D"/>
+          <text x="480" y="56" text-anchor="middle" class="d-t2" style="fill:#FFFFFF;font-size:17px">땡큐캠핑</text>
+          <text x="480" y="80" text-anchor="middle" class="d-s" style="fill:#C6D9CE">모집 · 심사 · 예약 · 검수</text>
+          <text x="480" y="98" text-anchor="middle" class="d-s" style="fill:#C6D9CE">추적 링크 · 콘텐츠 관리</text>
+
+          <!-- left -->
+          <rect x="40" y="170" width="240" height="92" rx="8" fill="#FFFFFF" stroke="#1F2421" stroke-width="1.2"/>
+          <text x="160" y="202" text-anchor="middle" class="d-t3" style="font-size:16px;font-weight:700;fill:#1F2421">제휴 캠핑장</text>
+          <text x="160" y="226" text-anchor="middle" class="d-s">주 1회 1사이트 · 2박 3일 무료</text>
+          <text x="160" y="244" text-anchor="middle" class="d-s">홍보비 0원 · 공실 활용</text>
+
+          <!-- right -->
+          <rect x="680" y="170" width="240" height="92" rx="8" fill="#FFFFFF" stroke="#1F2421" stroke-width="1.2"/>
+          <text x="800" y="202" text-anchor="middle" class="d-t3" style="font-size:15px;font-weight:700;fill:#1F2421">서포터즈 (Creator)</text>
+          <text x="800" y="226" text-anchor="middle" class="d-s">월 1회 2박 3일 무료 캠핑</text>
+          <text x="800" y="244" text-anchor="middle" class="d-s">캠핑 후 14일 이내 홍보물 업로드</text>
+
+          <!-- bottom -->
+          <rect x="360" y="316" width="240" height="84" rx="8" fill="#FFFFFF" stroke="#1F2421" stroke-width="1.2"/>
+          <text x="480" y="348" text-anchor="middle" class="d-t3" style="font-size:16px;font-weight:700;fill:#1F2421">일반 캐퍼 (Customer)</text>
+          <text x="480" y="372" text-anchor="middle" class="d-s">콘텐츠 열람 → 예약·방문</text>
+          <text x="480" y="388" text-anchor="middle" class="d-s">실질적인 캠핑장 정보 확보</text>
+        </svg>
+      </div>
+      <figcaption class="figcap">테라코타 화살표가 이 사업의 출발점입니다. 제휴 캠핑장이 매주 1사이트(2박 3일)를 내놓고, 땡큐캠핑이 모집·심사·예약·검수·추적 링크를 맡습니다.</figcaption>
+    </figure>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">주체</th><th scope="col">제공 · 수행</th><th scope="col">얻는 것 · 기대 효과</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">제휴 캠핑장</th><td>매주 1사이트 무료 제공 (2박 3일, 주로 남는 평일)</td><td>홍보비 0원 SNS 후기 확보, 공실 활용, 예약 증가 · 홍보비 절감 및 예약률 향상</td></tr>
+          <tr><th scope="row">서포터즈 (Creator)</th><td>캠핑 후 14일 이내 홍보물 업로드 (인스타그램·네이버 블로그·유튜브)</td><td>월 1회 2박 3일 무료 캠핑, 채널 성장</td></tr>
+          <tr><th scope="row">땡큐캠핑</th><td>모집·심사·예약·검수 관리 및 추적 링크 제공</td><td>앱 내 콘텐츠 자산 확보, 외부 검색 유입, 신규 캠핑장 영업 무기 · 플랫폼 경쟁력 및 제휴 확대</td></tr>
+          <tr><th scope="row">일반 캐퍼 (Customer)</th><td>콘텐츠 열람 및 예약</td><td>실질적인 캠핑장 정보 확보</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">8단계 생태계 루프</h3>
+    <figure class="fig">
+      <div class="svg-scroll">
+        <svg class="diagram" viewBox="0 0 960 300" role="img" aria-labelledby="ecoTitle ecoDesc">
+          <title id="ecoTitle">8단계 생태계 루프</title>
+          <desc id="ecoDesc">01 활동자료 심사 및 선정에서 시작해 02 전용 예약 권한 부여, 03 캠핑장 검색 및 무료 예약, 04 방문 및 콘텐츠 제작, 05 개인 SNS 게시, 06 땡큐캠핑 콘텐츠 등록, 07 콘텐츠 검수 및 활용, 08 캠핑장 온라인 노출 확대를 거쳐 다시 01로 돌아가는 선순환.</desc>
+          <defs>
+            <marker id="ec-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5" fill="none" stroke="#6B716C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+            <marker id="ec-arr-terra" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5" fill="none" stroke="#D95A3A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+          <path d="M240 56 H276" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#ec-arr)"/>
+          <path d="M472 56 H508" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#ec-arr)"/>
+          <path d="M704 56 H740" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#ec-arr)"/>
+          <path d="M840 92 V172" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#ec-arr)"/>
+          <path d="M744 212 H708" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#ec-arr)"/>
+          <path d="M512 212 H476" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#ec-arr)"/>
+          <path d="M280 212 H244" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#ec-arr)"/>
+          <path d="M48 212 H32 Q24 212 24 204 V68 Q24 60 32 60 H44" fill="none" stroke="#D95A3A" stroke-width="1.75" marker-end="url(#ec-arr-terra)"/>
+          <text x="480" y="142" text-anchor="middle" class="d-l" style="fill:#234E3D;font-weight:600">신규 고객 유입 · 예약 증가 · 재참여 선순환</text>
+
+          <rect x="48" y="20" width="192" height="72" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="64" y="44" class="d-n">STEP 01</text><text x="64" y="72" class="d-t" style="font-size:13.5px">활동자료 심사 및 선정</text>
+          <rect x="280" y="20" width="192" height="72" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="296" y="44" class="d-n">STEP 02</text><text x="296" y="72" class="d-t" style="font-size:13.5px">전용 예약 권한 부여</text>
+          <rect x="512" y="20" width="192" height="72" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="528" y="44" class="d-n">STEP 03</text><text x="528" y="72" class="d-t" style="font-size:13.5px">캠핑장 검색·무료 예약</text>
+          <rect x="744" y="20" width="192" height="72" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="760" y="44" class="d-n">STEP 04</text><text x="760" y="72" class="d-t" style="font-size:13.5px">방문 및 콘텐츠 제작</text>
+
+          <rect x="744" y="176" width="192" height="72" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="760" y="200" class="d-n">STEP 05</text><text x="760" y="228" class="d-t" style="font-size:13.5px">개인 SNS 게시</text>
+          <rect x="512" y="176" width="192" height="72" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="528" y="200" class="d-n">STEP 06</text><text x="528" y="228" class="d-t" style="font-size:13.5px">땡큐캠핑 콘텐츠 등록</text>
+          <rect x="280" y="176" width="192" height="72" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="296" y="200" class="d-n">STEP 07</text><text x="296" y="228" class="d-t" style="font-size:13.5px">콘텐츠 검수 및 활용</text>
+          <rect x="48" y="176" width="192" height="72" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="64" y="200" class="d-n">STEP 08</text><text x="64" y="228" class="d-t" style="font-size:13.5px">온라인 노출 확대</text>
+        </svg>
+      </div>
+      <figcaption class="figcap">원문 단계명 — 01 활동자료 심사 및 선정 → 02 서포터즈 전용 예약 권한 부여 → 03 캠핑장 검색 및 무료 예약 → 04 캠핑장 방문 및 콘텐츠 제작 → 05 개인 SNS 게시 → 06 땡큐캠핑 콘텐츠 등록 → 07 콘텐츠 검수 및 활용 → 08 캠핑장 온라인 노출 확대 → 신규 고객 유입·예약 증가·재참여 선순환.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="s03" aria-labelledby="s03-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 03</span><span class="sec-tag">TQ_Supporters · 캠핑장 참여 정책</span></p>
+      <h2 id="s03-t">캠핑장 참여 정책</h2>
+      <p class="sec-desc">캠핑장의 운영 부담을 낮추면서 공실 활용도와 참여율을 높이는 유연한 제공 정책입니다.</p>
+    </header>
+
+    <h3 class="sub">3-1. 기본 제공 조건</h3>
+    <ul class="clean">
+      <li>주 1회 1개 사이트 제공</li>
+      <li>2박 3일 무료 이용</li>
+      <li>캠핑장이 제공 가능한 사이트 지정</li>
+      <li>캠핑장이 이용 가능한 날짜 지정</li>
+      <li>기본 이용 인원 및 차량 기준 적용</li>
+      <li>추가 인원 및 추가 시설 이용료 별도</li>
+      <li>캠핑장 자체 이용규칙 동일 적용</li>
+    </ul>
+
+    <h3 class="sub">3-2. 캠핑장 참여 방식 — 관리페이지 설정 11항목</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">설정 항목</th><th scope="col">설정 예시</th></tr></thead>
+        <tbody>
+          <tr><td>서포터즈 참여</td><td>참여 / 미참여</td></tr>
+          <tr><td>제공 사이트</td><td>A구역 03번</td></tr>
+          <tr><td>제공 요일</td><td>일요일~목요일 입실</td></tr>
+          <tr><td>주말 제공</td><td>가능 / 불가능</td></tr>
+          <tr><td>이용 기간</td><td>2박 3일</td></tr>
+          <tr><td>주간 제공 수량</td><td>1개</td></tr>
+          <tr><td>예약 가능 기간</td><td>이용일 30일 전부터</td></tr>
+          <tr><td>제외 기간</td><td>성수기, 공휴일, 연휴</td></tr>
+          <tr><td>허용 분야</td><td>인스타그램 / 블로그 / 유튜브</td></tr>
+          <tr><td>희망 홍보 내용</td><td>계곡, 수영장, 신설 시설 등</td></tr>
+          <tr><td>추가 제공 혜택</td><td>장작, 체험프로그램 등</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <b>중요한 운영 제안 — 주말 사이트 제공 의무화 지양</b>
+      <p>모든 캠핑장에 주말 사이트 제공을 의무화하면 참여율이 낮아질 가능성이 높습니다. 캠핑장에서 이미 판매할 수 있는 주말 사이트를 무료로 제공하는 것은 실질적인 매출 손실이기 때문입니다. 따라서 캠핑장 상황에 맞는 <strong>5가지 유형별 참여 방식</strong>이 효율적입니다.</p>
+    </div>
+
+    <h3 class="sub">5가지 참여 유형</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">유형</th><th scope="col">제공 방식</th><th scope="col">목적</th></tr></thead>
+        <tbody>
+          <tr><td>기본형</td><td>평일 사이트 제공</td><td>공실 활용</td></tr>
+          <tr><td>주말형</td><td>주말 포함 제공</td><td>우수 인플루언서 유치</td></tr>
+          <tr><td>마감임박형</td><td>3~7일 전 잔여</td><td>미판매 사이트 활용</td></tr>
+          <tr><td>신규오픈형</td><td>일정 기간 집중</td><td>초기 인지도 확보</td></tr>
+          <tr><td>특별기획형</td><td>글램핑·카라반·체험</td><td>고급 콘텐츠 확보</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <b>마감임박 할인판매 기능 연계 시너지</b>
+      <p>특히 땡큐캠핑에서 기획하고 있는 마감임박 할인판매 기능과 연계하면 캠핑장 공실 관리에도 큰 도움이 됩니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s04" aria-labelledby="s04-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 04</span><span class="sec-tag">TQ_Supporters · 서포터즈 모집 및 선정</span></p>
+      <h2 id="s04-t">서포터즈 모집 및 선정</h2>
+      <p class="sec-desc">단순 팔로워 규모가 아닌 실제 도달률과 콘텐츠 완성도 중심의 선발 체계입니다.</p>
+    </header>
+
+    <h3 class="sub">4-1. 모집 대상</h3>
+    <p class="prose">땡큐캠핑 회원 중 다음 채널을 직접 운영하는 회원을 대상으로 합니다.</p>
+    <div class="chips mt8">
+      <span class="chip">인스타그램 인플루언서</span><span class="chip">네이버 블로그 운영자</span><span class="chip">유튜브 크리에이터</span><span class="chip">캠핑 전문 콘텐츠 제작자</span><span class="chip">여행 및 가족여행 콘텐츠 제작자</span>
+    </div>
+
+    <h3 class="sub">4-2. 신청 시 제출 자료 — 12분류</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">분류</th><th scope="col">제출 항목</th></tr></thead>
+        <tbody>
+          <tr><td>회원정보</td><td>이름, 연락처, 활동지역</td></tr>
+          <tr><td>SNS 정보</td><td>채널명, 채널 URL</td></tr>
+          <tr><td>채널 규모</td><td>팔로워, 구독자, 방문자 수</td></tr>
+          <tr><td>활동 실적</td><td>최근 3개월 게시물 수</td></tr>
+          <tr><td>영향력</td><td>평균 조회수 및 반응 수</td></tr>
+          <tr><td>증빙자료</td><td>SNS 인사이트 및 통계 화면</td></tr>
+          <tr><td>포트폴리오</td><td>대표 콘텐츠 URL 3개</td></tr>
+          <tr><td>캠핑 유형</td><td>가족, 커플, 솔로, 반려견 등</td></tr>
+          <tr><td>보유 장비</td><td>텐트, 차박, 카라반 등</td></tr>
+          <tr><td>활동 가능일</td><td>평일, 주말, 평일·주말</td></tr>
+          <tr><td>지원 동기</td><td>자기소개 및 활동 계획</td></tr>
+          <tr><td>약관 동의</td><td>활동규정, 콘텐츠 활용 범위 등</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">4-3. 채널별 초기 모집 기준 (기본 · 우대)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">구분</th><th scope="col">기본 모집 기준</th><th scope="col">우대 기준</th></tr></thead>
+        <tbody>
+          <tr><td>인스타그램</td><td><strong>팔로워 1,000명 이상</strong></td><td>5,000명 이상</td></tr>
+          <tr><td>네이버 블로그</td><td><strong>일평균 방문자 300명 이상</strong></td><td>1,000명 이상</td></tr>
+          <tr><td>유튜브</td><td><strong>구독자 500명 이상</strong></td><td>3,000명 이상</td></tr>
+          <tr><td>공통</td><td>최근 3개월 지속적인 활동</td><td>캠핑 관련 전문 콘텐츠</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">※ 위 수치는 초기 운영을 위한 내부 심사 기준 예시입니다.</p>
+    <div class="callout">
+      <b>팔로워 수보다 실제 조회수·도달률 중심 선정</b>
+      <p>팔로워 수만으로 선정하는 것은 추천하지 않습니다. 팔로워 1만 명이지만 게시물 조회수가 300회인 계정보다 팔로워 2천 명에 평균 조회수가 5천 회인 계정이 캠핑장 홍보에 더 효과적일 수 있습니다.</p>
+    </div>
+
+    <h3 class="sub">4-4. 최소 자격 판정기 &amp; 100점 만점 모의 채점기</h3>
+    <div class="tool-split">
+      <div class="tool" id="judge">
+        <div class="tool-head"><h3>최소 자격 판정기</h3><p>채널별 기본·우대 기준 대비</p></div>
+        <div class="chips" role="group" aria-label="채널 선택">
+          <button type="button" class="chipbtn" data-ch="insta" aria-pressed="true">인스타그램</button>
+          <button type="button" class="chipbtn" data-ch="blog" aria-pressed="false">네이버 블로그</button>
+          <button type="button" class="chipbtn" data-ch="tube" aria-pressed="false">유튜브</button>
+        </div>
+        <div class="mt16">
+          <label class="field" for="judge-val"><span id="judge-metric">팔로워 수</span>
+            <input id="judge-val" type="number" min="0" step="100" inputmode="numeric" value="1200">
+          </label>
+        </div>
+        <div class="meter" aria-hidden="true"><span class="meter-fill" id="judge-fill"></span><span class="meter-tick" id="judge-tick"></span></div>
+        <div class="meter-labels"><span id="judge-base">기본 1,000명</span><span id="judge-pref">우대 5,000명</span></div>
+        <div class="result-box" id="judge-result">
+          <span class="rb-label">판정 결과</span>
+          <span class="rb-big" id="judge-big">최소 기준 통과</span>
+          <span class="rb-sub" id="judge-sub">우대 기준까지 3,800명 남았습니다.</span>
+        </div>
+        <p class="note">최소 기준을 넘겨도 인사이트 캡처 증빙으로 실제 조회수·도달률을 확인하고, 아래 100점 채점기로 콘텐츠 완성도까지 함께 봅니다.</p>
+      </div>
+
+      <div class="tool" id="score">
+        <div class="tool-head"><h3>100점 만점 모의 채점기</h3><p>6개 항목 · 기본값은 원문 예시(85점)</p></div>
+        <div class="slider-row"><label for="sc1">1. 콘텐츠 제작 완성도</label><span class="sr-val"><output id="sc1-out">22</output> / 25</span><input id="sc1" type="range" min="0" max="25" value="22" step="1" data-max="25"></div>
+        <div class="slider-row"><label for="sc2">2. 평균 조회수 및 도달률</label><span class="sr-val"><output id="sc2-out">17</output> / 20</span><input id="sc2" type="range" min="0" max="20" value="17" step="1" data-max="20"></div>
+        <div class="slider-row"><label for="sc3">3. 캠핑 관련 전문성</label><span class="sr-val"><output id="sc3-out">17</output> / 20</span><input id="sc3" type="range" min="0" max="20" value="17" step="1" data-max="20"></div>
+        <div class="slider-row"><label for="sc4">4. 댓글·좋아요 등 참여도</label><span class="sr-val"><output id="sc4-out">12</output> / 15</span><input id="sc4" type="range" min="0" max="15" value="12" step="1" data-max="15"></div>
+        <div class="slider-row"><label for="sc5">5. 지속적인 활동 여부</label><span class="sr-val"><output id="sc5-out">9</output> / 10</span><input id="sc5" type="range" min="0" max="10" value="9" step="1" data-max="10"></div>
+        <div class="slider-row"><label for="sc6">6. 팔로워 및 구독자 규모</label><span class="sr-val"><output id="sc6-out">8</output> / 10</span><input id="sc6" type="range" min="0" max="10" value="8" step="1" data-max="10"></div>
+        <div class="result-box" id="score-result">
+          <span class="rb-label">심사 결과</span>
+          <span class="rb-big" id="score-total">85 / 100점</span>
+          <span class="rb-sub"><span class="grade-badge" id="score-grade">우수 서포터즈</span></span>
+        </div>
+        <ul class="grade-legend" id="score-legend">
+          <li data-g="excellent"><span>85점 이상 · 우수 서포터즈</span><b>85~100</b></li>
+          <li data-g="normal"><span>70~84점 · 일반 서포터즈</span><b>70~84</b></li>
+          <li data-g="reserve"><span>60~69점 · 예비 서포터즈</span><b>60~69</b></li>
+          <li data-g="hold"><span>60점 미만 · 선정 보류</span><b>0~59</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s05" aria-labelledby="s05-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 05</span><span class="sec-tag">TQ_Supporters · 이용 및 예약 정책</span></p>
+      <h2 id="s05-t">서포터즈 이용 및 예약 정책</h2>
+      <p class="sec-desc">사후 제재보다 시스템 단계에서 예약 권한을 제어하여 운영 리소스를 최소화합니다.</p>
+    </header>
+
+    <h3 class="sub">5-1. 기본 이용 권한</h3>
+    <div class="table-wrap">
+      <table class="tbl-key">
+        <thead><tr><th scope="col">항목</th><th scope="col">운영 정책</th></tr></thead>
+        <tbody>
+          <tr><td>이용 횟수</td><td>월 1회</td></tr>
+          <tr><td>이용 기간</td><td>2박 3일</td></tr>
+          <tr><td>이용 요금</td><td>기본 사이트 이용료 무료</td></tr>
+          <tr><td>이용 기준</td><td>입실일이 속한 월 기준</td></tr>
+          <tr><td>미사용 권한</td><td>다음 달 이월 불가</td></tr>
+          <tr><td>양도</td><td>가족 및 타인 양도 불가</td></tr>
+          <tr><td>동시 예약</td><td>미완료 예약 1건으로 제한 권장</td></tr>
+          <tr><td>동일 캠핑장</td><td>6개월 이내 재이용 제한 권장</td></tr>
+          <tr><td>추가 비용</td><td>추가 인원, 차량, 옵션 등 본인 부담</td></tr>
+          <tr><td>다음 예약</td><td><strong>이전 콘텐츠 제출 완료 후 가능</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <b>가장 중요한 시스템 제어 원칙 — 먹튀 방지 사전 잠금장치</b>
+      <p>이전 콘텐츠를 제출해야 다음 예약이 가능하도록 하는 것이 가장 중요합니다. 제재를 사후에 적용하는 것보다 시스템에서 미리 추가 예약을 제한하는 것이 관리 비용을 줄이는 데 훨씬 효과적입니다.</p>
+    </div>
+
+    <h3 class="sub">5-2. 이용 프로세스 — 12단계</h3>
+    <figure class="fig">
+      <div class="svg-scroll">
+        <svg class="diagram" viewBox="0 0 960 312" role="img" aria-labelledby="prTitle prDesc">
+          <title id="prTitle">서포터즈 이용 12단계 프로세스</title>
+          <desc id="prDesc">01 땡큐캠핑 회원가입, 02 서포터즈 모집 신청, 03 SNS 정보·증빙 제출, 04 관리자 심사(선정 시 05, 미선정 시 결과 안내), 05 서포터즈 권한 부여, 06 전용 캠핑장 검색, 07 날짜·사이트 선택, 08 무료 예약 완료, 09 캠핑장 방문, 10 퇴실 후 14일 내 SNS 게시, 11 게시물 URL·자료 등록, 12 콘텐츠 검수(보완 시 11번 복귀, 승인 시 활동 완료 후 06번으로 순환).</desc>
+          <defs>
+            <marker id="pr-arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M1 1.5 L9 5 L1 8.5" fill="none" stroke="#6B716C" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+          <!-- row 1 arrows -->
+          <path d="M224 48 H250" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#pr-arr)"/>
+          <path d="M464 48 H490" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#pr-arr)"/>
+          <path d="M704 48 H730" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#pr-arr)"/>
+          <path d="M840 80 V114" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#pr-arr)"/>
+          <!-- row 2 arrows (right to left) -->
+          <path d="M736 152 H708" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#pr-arr)"/>
+          <path d="M496 152 H468" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#pr-arr)"/>
+          <path d="M256 152 H228" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#pr-arr)"/>
+          <path d="M120 184 V218" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#pr-arr)"/>
+          <!-- row 3 arrows -->
+          <path d="M224 256 H250" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#pr-arr)"/>
+          <path d="M464 256 H490" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#pr-arr)"/>
+          <path d="M704 256 H730" fill="none" stroke="#6B716C" stroke-width="1.5" marker-end="url(#pr-arr)"/>
+
+          <!-- row 1 -->
+          <rect x="16" y="16" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="30" y="35" class="d-n">01</text><text x="30" y="56" class="d-t" style="font-size:12.5px">땡큐캠핑 회원가입</text>
+          <rect x="256" y="16" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="270" y="35" class="d-n">02</text><text x="270" y="56" class="d-t" style="font-size:12.5px">서포터즈 모집 신청</text>
+          <rect x="496" y="16" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="510" y="35" class="d-n">03</text><text x="510" y="56" class="d-t" style="font-size:12.5px">SNS 정보·증빙 제출</text>
+          <rect x="736" y="16" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#D95A3A" stroke-width="1.5"/>
+          <text x="750" y="35" class="d-n">04</text><text x="750" y="56" class="d-t" style="font-size:12.5px">관리자 심사</text>
+          <text x="750" y="72" class="d-s" style="fill:#B5482C;font-size:10.5px;font-weight:600">선정 → 05 / 미선정 → 결과 안내</text>
+
+          <!-- row 2 -->
+          <rect x="736" y="120" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="750" y="139" class="d-n">05</text><text x="750" y="160" class="d-t" style="font-size:12.5px">서포터즈 권한 부여</text>
+          <rect x="496" y="120" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="510" y="139" class="d-n">06</text><text x="510" y="160" class="d-t" style="font-size:12.5px">전용 캠핑장 검색</text>
+          <rect x="256" y="120" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="270" y="139" class="d-n">07</text><text x="270" y="160" class="d-t" style="font-size:12.5px">날짜·사이트 선택</text>
+          <rect x="16" y="120" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="30" y="139" class="d-n">08</text><text x="30" y="160" class="d-t" style="font-size:12.5px">무료 예약 완료</text>
+
+          <!-- row 3 -->
+          <rect x="16" y="224" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="30" y="243" class="d-n">09</text><text x="30" y="264" class="d-t" style="font-size:12.5px">캠핑장 방문</text>
+          <rect x="256" y="224" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="270" y="243" class="d-n">10</text><text x="270" y="264" class="d-t" style="font-size:12.5px">퇴실 후 14일 내 SNS 게시</text>
+          <rect x="496" y="224" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#CFC9C0"/>
+          <text x="510" y="243" class="d-n">11</text><text x="510" y="264" class="d-t" style="font-size:12.5px">게시물 URL·자료 등록</text>
+          <rect x="736" y="224" width="208" height="64" rx="6" fill="#FFFFFF" stroke="#D95A3A" stroke-width="1.5"/>
+          <text x="750" y="243" class="d-n">12</text><text x="750" y="264" class="d-t" style="font-size:12.5px">콘텐츠 검수</text>
+          <text x="750" y="280" class="d-s" style="fill:#B5482C;font-size:10.5px;font-weight:600">보완 → 11 복귀 / 승인 → 06 순환</text>
+        </svg>
+      </div>
+      <figcaption class="figcap">검수 승인 시 활동 완료 및 다음 예약 권한이 활성화되고, 06번 전용 캠핑장 검색으로 다시 순환합니다. 보완 요청은 11번 게시물 URL·자료 등록으로 되돌아갑니다.</figcaption>
+    </figure>
+  </section>
+
+  <section class="sec" id="s06" aria-labelledby="s06-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 06</span><span class="sec-tag">TQ_Supporters · 채널별 콘텐츠 제작 기준</span></p>
+      <h2 id="s06-t">채널별 콘텐츠 제작 기준</h2>
+      <p class="sec-desc">모집 단계에서 객관적인 최소 제작 기준을 명확히 공지하여 검수 분쟁을 예방합니다.</p>
+    </header>
+    <div class="callout">
+      <b>핵심 보완 포인트 — 성의 없는 게시물의 객관적 판단 기준 명문화</b>
+      <p>주관적인 평가에 의존하면 서포터즈와 운영자 사이에 분쟁이 발생할 수 있습니다. 모집 단계에서 채널별 최소 제작 기준을 명확히 공지해야 합니다.</p>
+    </div>
+
+    <h3 class="sub">채널별 제작 기준 요약</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">구분</th><th scope="col">인스타그램</th><th scope="col">네이버 블로그</th><th scope="col">유튜브</th></tr></thead>
+        <tbody>
+          <tr><td>게시물</td><td>릴스 1건 또는 피드 1건</td><td>캠핑장 방문 후기 1건</td><td>일반 영상 1건 또는 쇼츠 1건</td></tr>
+          <tr><td>길이 · 분량</td><td>릴스 30초 이상</td><td>본문 1,500자 이상</td><td>일반 영상 5분 이상 · 쇼츠 45초 이상</td></tr>
+          <tr><td>사진</td><td>피드 직접 촬영한 사진 8장 이상</td><td>직접 촬영한 사진 15장 이상</td><td>—</td></tr>
+          <tr><td>본문 · 제목</td><td>본문 200자 이상 권장</td><td>제목에 지역명 및 캠핑장명 포함</td><td>제목에 캠핑장명 및 지역명 포함</td></tr>
+          <tr><td>필수 연동</td><td>땡큐캠핑·캠핑장 공식 계정 태그 · 캠핑장 위치 등록 · 필수 해시태그 <strong>#땡큐캠핑 #땡큐캠핑서포터즈 #캠핑장명</strong></td><td>캠핑장 위치정보(지도) 등록 · 땡큐캠핑 해당 캠핑장 상세페이지 예약 링크</td><td>설명란에 캠핑장 정보 및 땡큐캠핑 예약 링크</td></tr>
+          <tr><td>유지 · 기한</td><td>게시 유지 최소 6개월 · 퇴실 후 14일 이내</td><td>게시 유지 최소 6개월 · 퇴실 후 14일 이내</td><td>게시 유지 최소 6개월 · 퇴실 후 14일 이내</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <b>유튜브 일반 영상 제작자 추가 혜택 권장</b>
+      <p>유튜브 일반 영상은 제작 부담이 크기 때문에 우수 등급 선정이나 주말 예약 우선권 등의 추가 혜택을 제공하는 것이 좋습니다.</p>
+    </div>
+
+    <h3 class="sub">6-4. 공통 콘텐츠 필수 요소 8가지</h3>
+    <ol class="numlist">
+      <li><b>캠핑장 전경</b></li>
+      <li><b>실제 이용한 사이트</b></li>
+      <li><b>캠핑장 주요 편의시설</b></li>
+      <li><b>캠핑장의 특징과 장점</b></li>
+      <li><b>실제 캠핑 이용 모습</b></li>
+      <li><b>위치 및 찾아가는 방법</b></li>
+      <li><b>땡큐캠핑 예약 방법</b></li>
+      <li><b>무료 숙박 제공 사실의 명확한 표시</b></li>
+    </ol>
+    <p class="note">각 채널의 특성에 따라 소개 범위를 조정하고, 실제 경험에 기반한 솔직한 후기를 허용해야 합니다.</p>
+  </section>
+
+  <section class="sec" id="s07" aria-labelledby="s07-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 07</span><span class="sec-tag">TQ_Supporters · 콘텐츠 공유 및 활용 정책</span></p>
+      <h2 id="s07-t">콘텐츠 공유 및 활용 정책</h2>
+      <p class="sec-desc">서포터즈가 제작한 콘텐츠를 땡큐캠핑과 캠핑장의 지속적인 마케팅 자산으로 축적합니다.</p>
+    </header>
+
+    <div class="grid2">
+      <div>
+        <h3 class="mini">7-1. 콘텐츠 등록 항목 9개</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">등록 항목</th><th scope="col">필수 여부</th></tr></thead>
+            <tbody>
+              <tr><td>SNS 게시물 URL</td><td>필수</td></tr>
+              <tr><td>게시물 제목</td><td>필수</td></tr>
+              <tr><td>게시일</td><td>필수</td></tr>
+              <tr><td>대표 이미지</td><td>필수</td></tr>
+              <tr><td>직접 촬영한 원본 사진 5장</td><td>필수 권장</td></tr>
+              <tr><td>원본 동영상</td><td>선택</td></tr>
+              <tr><td>게시물 조회수</td><td>사후 등록</td></tr>
+              <tr><td>좋아요 및 댓글 수</td><td>사후 등록</td></tr>
+              <tr><td>콘텐츠 활용 동의 범위</td><td>필수 확인</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="mini">7-2. 콘텐츠 활용 채널 8곳</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">활용 채널</th><th scope="col">활용 방법</th></tr></thead>
+            <tbody>
+              <tr><td>땡큐캠핑 인스타그램</td><td>리그램, 콘텐츠 소개</td></tr>
+              <tr><td>캠핑장 인스타그램</td><td>방문 콘텐츠 공유</td></tr>
+              <tr><td>땡큐캠핑 앱</td><td>서포터즈 방문 후기</td></tr>
+              <tr><td>캠핑장 상세페이지</td><td>실제 이용 콘텐츠 노출</td></tr>
+              <tr><td>Q매거진</td><td>캠핑장 추천 및 소개</td></tr>
+              <tr><td>땡큐캠핑 홈페이지</td><td>지역별 캠핑장 소개</td></tr>
+              <tr><td>캠핑장 홈페이지</td><td>방문 후기 및 갤러리</td></tr>
+              <tr><td>기획전</td><td>테마별 캠핑장 홍보</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <h3 class="sub">콘텐츠 이용 동의 정책 (법적 분쟁 예방)</h3>
+    <p class="prose">초기 모집 단계에서 다음 항목을 구분하여 동의받는 방식으로 설계하는 것을 권장합니다.</p>
+    <ul class="clean mt8">
+      <li>게시물 링크 공유</li>
+      <li>SNS 재게시</li>
+      <li>사진 및 영상의 복제와 게시</li>
+      <li>이미지 크기 조정 및 편집</li>
+      <li>땡큐캠핑과 해당 캠핑장의 이용 범위</li>
+      <li>콘텐츠 이용 기간</li>
+      <li><strong>유료 광고 소재 활용 여부 — 별도 동의</strong></li>
+    </ul>
+    <div class="callout warn">
+      <b>유료 광고 및 2차 저작권 / 초상권 체크</b>
+      <p>특히 유료 광고 활용은 별도로 동의받고, 원본 콘텐츠에 포함된 음원이나 제3자의 초상 등도 활용 가능한 범위를 확인하는 절차를 마련해야 합니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s08" aria-labelledby="s08-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 08</span><span class="sec-tag">TQ_Supporters · 활동 및 제재 정책</span></p>
+      <h2 id="s08-t">서포터즈 활동 및 제재 정책</h2>
+      <p class="sec-desc">명확한 위반 기준, 누적 경고 체계, 그리고 단계별 자동 알림으로 미제출과 노쇼를 방지합니다.</p>
+    </header>
+
+    <h3 class="sub">8-1. 제재 기준 13항목</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col" class="tbl-center">No.</th><th scope="col">위반 항목</th><th scope="col">조치</th></tr></thead>
+        <tbody>
+          <tr><td class="tbl-center tbl-num">1</td><td>게시물 등록 기한 초과</td><td>경고 1회</td></tr>
+          <tr><td class="tbl-center tbl-num">2</td><td>게시물 공유 기한 초과</td><td>경고 1회</td></tr>
+          <tr><td class="tbl-center tbl-num">3</td><td>최소 콘텐츠 기준 미달</td><td>수정 요청</td></tr>
+          <tr><td class="tbl-center tbl-num">4</td><td>수정 요청 미이행</td><td>경고 1회</td></tr>
+          <tr><td class="tbl-center tbl-num">5</td><td>필수 태그 및 예약 정보 누락</td><td>수정 요청</td></tr>
+          <tr><td class="tbl-center tbl-num">6</td><td>사전 협의 없는 예약 취소 반복</td><td>경고 1회</td></tr>
+          <tr><td class="tbl-center tbl-num">7</td><td>게시 유지 기간 내 임의 삭제</td><td>경고 또는 권한 정지</td></tr>
+          <tr><td class="tbl-center tbl-num">8</td><td>무료 숙박 후 게시물 미작성</td><td><strong>자격 박탈</strong></td></tr>
+          <tr><td class="tbl-center tbl-num">9</td><td>게시물 미공유 및 최종 요청 불응</td><td><strong>자격 박탈</strong></td></tr>
+          <tr><td class="tbl-center tbl-num">10</td><td>무단 미방문 (노쇼)</td><td><strong>자격 박탈 권장</strong></td></tr>
+          <tr><td class="tbl-center tbl-num">11</td><td>타인에게 이용 권한 양도</td><td><strong>자격 박탈</strong></td></tr>
+          <tr><td class="tbl-center tbl-num">12</td><td>허위 활동자료 제출</td><td><strong>자격 박탈</strong></td></tr>
+          <tr><td class="tbl-center tbl-num">13</td><td>경고 3회 누적</td><td><strong>자격 박탈</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">※ 동일한 위반 건에 대한 중복 경고는 적용하지 않는 것을 권장합니다.</p>
+
+    <h3 class="sub">8-2. 활동 등급별 제재 — 경고 누적 4단계</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">단계</th><th scope="col">누적</th><th scope="col">조치</th></tr></thead>
+        <tbody>
+          <tr><td>정상</td><td class="tbl-num">0회</td><td>정상 이용</td></tr>
+          <tr><td>주의</td><td class="tbl-num">1회</td><td>정상 이용 및 주의 안내</td></tr>
+          <tr><td>경고</td><td class="tbl-num">2회</td><td>1개월 이용 제한 권장</td></tr>
+          <tr><td><strong>자격 박탈</strong></td><td class="tbl-num">3회</td><td>서포터즈 권한 회수</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">8-3. 콘텐츠 제출 자동 알림 타임라인 — 8단계</h3>
+    <ol class="tline">
+      <li><span class="td-day">예약 완료</span><span class="td-t">활동 의무 및 이용 안내</span></li>
+      <li><span class="td-day">입실 3일 전</span><span class="td-t">예약 일정 및 촬영 가이드</span></li>
+      <li><span class="td-day">퇴실 당일</span><span class="td-t">콘텐츠 등록 안내</span></li>
+      <li><span class="td-day">퇴실 후 D+7</span><span class="td-t">제출 기한 7일 전 안내</span></li>
+      <li><span class="td-day">퇴실 후 D+12</span><span class="td-t">제출 기한 2일 전 안내</span></li>
+      <li class="is-warn"><span class="td-day">퇴실 후 D+14</span><span class="td-t">제출 마감 안내</span></li>
+      <li class="is-warn"><span class="td-day">퇴실 후 D+15</span><span class="td-t">기한 초과 경고 및 예약 제한</span></li>
+      <li class="is-end"><span class="td-day">퇴실 후 D+21</span><span class="td-t">미제출 최종 확인 및 자격 박탈 심사</span></li>
+    </ol>
+    <div class="callout">
+      <b>지연 vs 미작성·미공유의 명확한 기준 구분</b>
+      <p>14일 이후에는 <strong>지연</strong>으로 분류하고, 최종 제출 기한(21일)까지 제출하지 않는 경우 <strong>미작성·미공유</strong>로 분류하면 제재 기준을 명확히 구분하여 운영할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s09" aria-labelledby="s09-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 09</span><span class="sec-tag">TQ_Supporters · 서포터즈 등급제</span></p>
+      <h2 id="s09-t">서포터즈 등급제 도입 제안</h2>
+      <p class="sec-desc">우수 콘텐츠 제작자를 장기 확보하기 위해 3개월 단위 평가 기반의 차등 혜택 체계를 도입합니다.</p>
+    </header>
+    <p class="prose">모든 서포터즈에게 동일한 혜택을 제공하는 방식에는 한계가 있습니다. 등급 평가는 <strong>3개월 단위</strong>로 진행합니다.</p>
+    <div class="table-wrap mt16">
+      <table>
+        <thead><tr><th scope="col">혜택</th><th scope="col">일반 GREEN</th><th scope="col">우수 GOLD</th><th scope="col">프리미엄 BLACK</th></tr></thead>
+        <tbody>
+          <tr><td>월 무료 이용</td><td>1회</td><td>1회</td><td>1회</td></tr>
+          <tr><td>평일 예약</td><td>가능</td><td>가능</td><td>가능</td></tr>
+          <tr><td>주말 예약</td><td>일반 공개분</td><td><strong>우선 예약</strong></td><td><strong>최우선 예약</strong></td></tr>
+          <tr><td>인기 캠핑장</td><td>일반 예약</td><td>우선 예약</td><td>우선 초청</td></tr>
+          <tr><td>글램핑 · 카라반</td><td>제한</td><td>일부 가능</td><td>가능</td></tr>
+          <tr><td>캠핑용품 체험</td><td>일반 신청</td><td>우선 선정</td><td>특별 초청</td></tr>
+          <tr><td>브랜드 행사</td><td>일반 신청</td><td>우선 선정</td><td>특별 초청</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <b>3개월 단위 등급 평가 및 브랜드 제휴 리워드</b>
+      <p>기존에 협의하고 있는 스노우라인, 코베아, 카즈미 등의 캠핑 브랜드와 연계하면 추가적인 현금 지출을 줄이면서 우수 서포터즈에게 매력적인 혜택을 제공하는 방안도 검토할 수 있습니다. 우수 등급에는 주말 우선 예약권이나 협찬 물품을 함께 줄 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s10" aria-labelledby="s10-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 10</span><span class="sec-tag">TQ_Supporters · 플랫폼 개발 구성</span></p>
+      <h2 id="s10-t">플랫폼 개발 구성 — 전체 32화면 체크리스트</h2>
+      <p class="sec-desc">서포터즈 · 캠핑장 관리자 · 통합 관리자 3개 역할별 화면입니다. 각 화면의 ‘수동 대체’를 체크해 두면, 이번 3개월 파일럿에서 구글폼·엑셀로 대신할 범위를 한눈에 골라낼 수 있습니다(저장됨).</p>
+    </header>
+
+    <div class="screen-tools" role="group" aria-label="화면 범위 필터">
+      <button type="button" class="chipbtn" data-screen-filter="all" aria-pressed="true">전체 <small>32</small></button>
+      <button type="button" class="chipbtn" data-screen-filter="essential" aria-pressed="false">필수 <small>30</small></button>
+      <button type="button" class="chipbtn" data-screen-filter="second" aria-pressed="false">2차 <small>2</small></button>
+      <button type="button" class="chipbtn" data-screen-filter="manual" aria-pressed="false">수동 대체 <small id="manual-count">0</small></button>
+      <span class="screen-count">표시 <strong id="screen-shown">32</strong> / 32</span>
+    </div>
+
+    <div class="group-title"><h3>10-1. 일반 회원 및 서포터즈 화면</h3><span>14화면 · 필수 12 · 2차 2</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">화면</th><th scope="col">주요 기능</th><th scope="col">우선순위</th><th scope="col" class="tbl-center">수동 대체</th></tr></thead>
+        <tbody>
+          <tr class="screen-row" data-priority="essential"><td>메인 홍보 배너</td><td>서포터즈 모집 안내</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m1" aria-label="메인 홍보 배너 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>서포터즈 소개</td><td>혜택 및 활동규정</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m2" aria-label="서포터즈 소개 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>모집 신청</td><td>SNS 정보 및 자료 등록</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m3" aria-label="모집 신청 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>신청 결과</td><td>심사 상태 및 선정 결과</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m4" aria-label="신청 결과 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>서포터즈 홈</td><td>이용권 및 활동 현황</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m5" aria-label="서포터즈 홈 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>전용 캠핑장 검색</td><td>무료 이용 캠핑장 검색</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m6" aria-label="전용 캠핑장 검색 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>캠핑장 상세</td><td>제공 조건 및 홍보 미션</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m7" aria-label="캠핑장 상세 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>무료 예약</td><td>사이트 및 날짜 선택</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m8" aria-label="무료 예약 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>예약 내역</td><td>예약 확인 및 취소</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m9" aria-label="예약 내역 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>콘텐츠 등록</td><td>URL 및 이미지 등록</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m10" aria-label="콘텐츠 등록 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>활동 내역</td><td>제출 및 승인 현황</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m11" aria-label="활동 내역 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>경고 관리</td><td>제재 내역 확인</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m12" aria-label="경고 관리 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="second"><td>활동 등급</td><td>등급 및 혜택 확인</td><td><span class="tag tag-2nd">2차</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m13" aria-label="활동 등급 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="second"><td>성과 분석</td><td>조회수 및 예약 기여</td><td><span class="tag tag-2nd">2차</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="m14" aria-label="성과 분석 수동 대체"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="group-title"><h3>10-2. 캠핑장 관리자 화면</h3><span>8메뉴</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">메뉴</th><th scope="col">주요 기능</th><th scope="col">우선순위</th><th scope="col" class="tbl-center">수동 대체</th></tr></thead>
+        <tbody>
+          <tr class="screen-row" data-priority="essential"><td>서포터즈 참여 신청</td><td>참여 동의 및 조건 설정</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="c1" aria-label="서포터즈 참여 신청 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>무료 사이트 관리</td><td>날짜·사이트·수량 지정</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="c2" aria-label="무료 사이트 관리 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>홍보 요청사항</td><td>강조할 시설 및 프로그램 등록</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="c3" aria-label="홍보 요청사항 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>예약 현황</td><td>방문 예정 서포터즈 확인</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="c4" aria-label="예약 현황 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>서포터즈 정보</td><td>SNS 채널 및 활동 이력</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="c5" aria-label="서포터즈 정보 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>콘텐츠 관리</td><td>게시물 확인 및 활용</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="c6" aria-label="콘텐츠 관리 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>활동 평가</td><td>방문 태도 및 콘텐츠 평가</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="c7" aria-label="활동 평가 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>홍보 성과</td><td>조회수, 유입수, 예약 기여 확인</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="c8" aria-label="홍보 성과 수동 대체"></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="group-title"><h3>10-3. 땡큐캠핑 통합 관리자 화면</h3><span>10메뉴</span></div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">메뉴</th><th scope="col">주요 기능</th><th scope="col">우선순위</th><th scope="col" class="tbl-center">수동 대체</th></tr></thead>
+        <tbody>
+          <tr class="screen-row" data-priority="essential"><td>모집 관리</td><td>모집 기간 및 모집 분야 설정</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="a1" aria-label="모집 관리 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>신청자 관리</td><td>증빙자료 확인 및 평가</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="a2" aria-label="신청자 관리 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>서포터즈 관리</td><td>선정·등급·권한 관리</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="a3" aria-label="서포터즈 관리 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>참여 캠핑장 관리</td><td>참여 업체 및 제공 현황</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="a4" aria-label="참여 캠핑장 관리 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>무료 예약 관리</td><td>이용 및 취소 현황</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="a5" aria-label="무료 예약 관리 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>콘텐츠 검수</td><td>승인·수정·반려</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="a6" aria-label="콘텐츠 검수 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>제재 관리</td><td>경고 및 권한 회수</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="a7" aria-label="제재 관리 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>알림 관리</td><td>자동 알림 발송</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="a8" aria-label="알림 관리 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>콘텐츠 보관함</td><td>활용 가능한 사진 및 영상 관리</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="a9" aria-label="콘텐츠 보관함 수동 대체"></td></tr>
+          <tr class="screen-row" data-priority="essential"><td>성과 대시보드</td><td>캠핑장별 마케팅 효과 분석</td><td><span class="tag tag-ess">필수</span></td><td class="chk-cell"><input type="checkbox" class="manual-chk" data-screen="a10" aria-label="성과 대시보드 수동 대체"></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">※ 3개월 파일럿 권장 범위 — 32화면 풀개발 대신 <strong>최소 개발 2개</strong>(예약 추적 링크 UTM, 서포터즈 방문기 영역 분리)만 먼저 만들고, 나머지는 구글폼·시트·기존 예약페이지로 수동 운영합니다.</p>
+  </section>
+
+  <section class="sec" id="s11" aria-labelledby="s11-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 11</span><span class="sec-tag">TQ_Supporters · 사업 규모 시뮬레이션</span></p>
+      <h2 id="s11-t">사업 규모 시뮬레이터</h2>
+      <p class="sec-desc">캠핑장 1개소당 매주 1사이트 제공 조건(월평균 4.33주, 연간 52주 기준)의 확장 규모입니다. 프리셋을 누르거나 슬라이더를 움직여 확인하세요.</p>
+    </header>
+
+    <div class="tool">
+      <div class="chips" role="group" aria-label="참여 캠핑장 프리셋">
+        <button type="button" class="chipbtn" data-camps="30" aria-pressed="false">30개 <small>시범</small></button>
+        <button type="button" class="chipbtn" data-camps="50" aria-pressed="false">50개</button>
+        <button type="button" class="chipbtn" data-camps="100" aria-pressed="true">100개 <small>기준</small></button>
+        <button type="button" class="chipbtn" data-camps="200" aria-pressed="false">200개</button>
+        <button type="button" class="chipbtn" data-camps="500" aria-pressed="false">500개</button>
+        <button type="button" class="chipbtn" data-camps="1000" aria-pressed="false">1,000개</button>
+      </div>
+      <div class="tool-split mt16">
+        <div>
+          <div class="slider-row"><label for="sim-camps">참여 캠핑장 수</label><span class="sr-val"><output id="sim-camps-out">100</output>개</span><input id="sim-camps" type="range" min="10" max="1000" step="5" value="100"></div>
+          <div class="slider-row"><label for="sim-rate">무료 예약 이용률</label><span class="sr-val"><output id="sim-rate-out">70</output>%</span><input id="sim-rate" type="range" min="10" max="100" step="5" value="70"></div>
+          <div class="slider-row"><label for="sim-reg">콘텐츠 등록률</label><span class="sr-val"><output id="sim-reg-out">95</output>%</span><input id="sim-reg" type="range" min="50" max="100" step="5" value="95"></div>
+          <div class="slider-row"><label for="sim-views">게시물 평균 조회수</label><span class="sr-val"><output id="sim-views-out">3,000</output>회</span><input id="sim-views" type="range" min="500" max="50000" step="500" value="3000"></div>
+        </div>
+        <div>
+          <div class="metrics" style="margin-top:0">
+            <div class="metric"><span>월 제공 가능 사이트</span><b id="sim-sites">433건</b></div>
+            <div class="metric"><span>월 방문 건수</span><b id="sim-visits">303건</b><small>이용률 반영</small></div>
+            <div class="metric"><span>월 콘텐츠 생산량</span><b id="sim-cont-m">288건</b><small>등록률 반영</small></div>
+            <div class="metric"><span>연간 콘텐츠 생산량</span><b id="sim-cont-y">3,456건</b></div>
+            <div class="metric"><span>월 누적 조회수</span><b id="sim-reach-m">약 86만 회</b></div>
+            <div class="metric accent"><span>연간 예상 누적 조회수</span><b id="sim-reach-y">약 1,037만 회</b></div>
+          </div>
+          <p class="note">평균 조회수는 가정이며 중복 시청을 포함한 수치입니다. 실제 예약 전환 효과는 시범 운영을 통해 검증해야 합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2 mt24">
+      <div>
+        <h3 class="mini">참여 규모별 최대 생산량 (월 4.33주 / 연 52주)</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">참여 캠핑장</th><th scope="col">월 가능 건수</th><th scope="col">연간 가능 건수</th><th scope="col">연간 최대 콘텐츠</th></tr></thead>
+            <tbody>
+              <tr><td>30개</td><td class="tbl-num">130건</td><td class="tbl-num">1,560건</td><td class="tbl-num">1,560건</td></tr>
+              <tr><td>50개</td><td class="tbl-num">217건</td><td class="tbl-num">2,600건</td><td class="tbl-num">2,600건</td></tr>
+              <tr><td>100개</td><td class="tbl-num">433건</td><td class="tbl-num">5,200건</td><td class="tbl-num">5,200건</td></tr>
+              <tr><td>200개</td><td class="tbl-num">867건</td><td class="tbl-num">10,400건</td><td class="tbl-num">10,400건</td></tr>
+              <tr><td>500개</td><td class="tbl-num">2,167건</td><td class="tbl-num">26,000건</td><td class="tbl-num">26,000건</td></tr>
+              <tr><td>1,000개</td><td class="tbl-num">4,333건</td><td class="tbl-num">52,000건</td><td class="tbl-num">52,000건</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">※ 실제 운영에서는 제외 기간, 미예약, 예약 취소 및 콘텐츠 미제출 등을 고려해야 합니다.</p>
+      </div>
+      <div>
+        <h3 class="mini">참여 캠핑장 100개 기준 예상 홍보 규모</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">항목</th><th scope="col">가정 및 예상 수치</th></tr></thead>
+            <tbody>
+              <tr><td>참여 캠핑장</td><td>100개</td></tr>
+              <tr><td>월 제공 사이트</td><td>약 433건</td></tr>
+              <tr><td>무료 예약 이용률</td><td>70%</td></tr>
+              <tr><td>월 방문 건수</td><td>약 303건</td></tr>
+              <tr><td>콘텐츠 정상 등록률</td><td>95%</td></tr>
+              <tr><td>월 콘텐츠 생산량</td><td>약 288건</td></tr>
+              <tr><td>게시물 평균 조회수</td><td>3,000회</td></tr>
+              <tr><td>월 누적 조회수</td><td>약 86만 회</td></tr>
+              <tr><td>연간 콘텐츠 생산량</td><td>약 3,456건</td></tr>
+              <tr><td>연간 누적 조회수</td><td><strong>약 1,037만 회</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s12" aria-labelledby="s12-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 12</span><span class="sec-tag">TQ_Supporters · 캠핑장 입장에서의 경제적 효과</span></p>
+      <h2 id="s12-t">캠핑장 기회비용 계산기</h2>
+      <p class="sec-desc">정상가 기준이 아닌 ‘실제 판매 가능성(기회비용)’ 관점으로 캠핑장의 실질 부담을 계산합니다.</p>
+    </header>
+
+    <div class="tool">
+      <div class="tool-split">
+        <div>
+          <label class="field" for="eco-price">1박 정상 이용료 <input id="eco-price" type="number" min="20000" max="200000" step="5000" inputmode="numeric" value="60000"></label>
+          <div class="metrics mt16">
+            <div class="metric"><span>1박 정상 이용료</span><b id="eco-1n">60,000원</b></div>
+            <div class="metric"><span>2박 정상 이용료</span><b id="eco-2n">120,000원</b></div>
+            <div class="metric"><span>월평균 무료 제공 정상가</span><b id="eco-m">520,000원</b></div>
+            <div class="metric"><span>연간 무료 제공 정상가</span><b id="eco-y">6,240,000원</b></div>
+          </div>
+          <p class="note">캠핑장 입장에서는 연간 624만원 상당의 사이트를 제공하는 부담이 생깁니다. 다만 실제 경제적 비용은 해당 사이트의 기존 판매 가능성에 따라 달라집니다. (전기·수도·청소 등 추가 운영비는 별도)</p>
+        </div>
+        <div>
+          <p class="mini" style="margin-top:0">기존 판매 가능성별 연간 예상 매출 기회비용</p>
+          <div class="chips" role="group" aria-label="기존 판매 가능성 선택">
+            <button type="button" class="chipbtn" data-rate="10" aria-pressed="true">10% <small data-rate-val="10">624,000원</small></button>
+            <button type="button" class="chipbtn" data-rate="20" aria-pressed="false">20% <small data-rate-val="20">1,248,000원</small></button>
+            <button type="button" class="chipbtn" data-rate="30" aria-pressed="false">30% <small data-rate-val="30">1,872,000원</small></button>
+            <button type="button" class="chipbtn" data-rate="50" aria-pressed="false">50% <small data-rate-val="50">3,120,000원</small></button>
+            <button type="button" class="chipbtn" data-rate="80" aria-pressed="false">80% <small data-rate-val="80">4,992,000원</small></button>
+            <button type="button" class="chipbtn" data-rate="100" aria-pressed="false">100% <small data-rate-val="100">6,240,000원</small></button>
+          </div>
+          <div class="result-box" id="eco-result">
+            <span class="rb-label">연간 예상 매출 기회비용 · 판매 가능성 <span id="eco-rate-label">10%</span></span>
+            <span class="rb-big" id="eco-big">624,000원</span>
+            <span class="rb-sub" id="eco-sub">연간 정상가 6,240,000원 중 실제로 팔릴 수 있었던 몫입니다.</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="callout">
+      <b>추천 캠핑장 영업 메시지</b>
+      <p><strong>“비어 있는 캠핑 사이트를 홍보 기회로 바꾸세요.”</strong></p>
+      <p>땡큐캠핑이 서포터즈 모집부터 예약, 방문, 콘텐츠 등록 및 활동 관리까지 지원합니다. 캠핑장은 제공 가능한 날짜와 사이트만 설정하세요.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="s13" aria-labelledby="s13-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 13</span><span class="sec-tag">TQ_Supporters · 핵심 사업적 가치</span></p>
+      <h2 id="s13-t">땡큐캠핑의 핵심 사업적 가치</h2>
+      <p class="sec-desc">단순 체험단을 넘어 제휴 경쟁력, 콘텐츠 자산, 검색 유입, 브랜드 협업 비즈니스로 확장됩니다.</p>
+    </header>
+
+    <div class="grid2">
+      <div>
+        <h3 class="sub" style="margin-top:0">① 신규 제휴 캠핑장 확보</h3>
+        <p class="prose">타 예약 플랫폼을 이용 중인 캠핑장에 영업할 때 사용할 수 있는 차별화된 제휴 혜택이 됩니다.</p>
+        <ul class="clean mt8">
+          <li>공식 서포터즈 홍보 지원</li>
+          <li>SNS 콘텐츠 제작 지원</li>
+          <li>캠핑장 홈페이지 연동</li>
+          <li>검색 노출 확대 지원</li>
+          <li>예약 할인쿠폰 연동</li>
+          <li>마케팅 성과 관리</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="sub" style="margin-top:0">② 캠핑장 콘텐츠 확보</h3>
+        <p class="prose">현재 땡큐캠핑이 추진 중인 여러 핵심 서비스에 서포터즈 콘텐츠를 다각도로 활용할 수 있습니다.</p>
+        <ul class="clean mt8">
+          <li>캠핑장 상세페이지</li>
+          <li>Q매거진</li>
+          <li>지역별 캠핑장 추천</li>
+          <li>테마별 캠핑장 추천</li>
+          <li>캠핑장 홈페이지 자동 연동</li>
+          <li>숲체험 프로그램 홍보</li>
+          <li>캠핑장비 대여 서비스 홍보</li>
+          <li>주변 관광지 및 축제 연계</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="grid2 mt32">
+      <div>
+        <h3 class="sub" style="margin-top:0">③ 검색엔진을 통한 신규 고객 유입</h3>
+        <p class="prose">블로그와 유튜브 콘텐츠에 캠핑장별 예약 링크를 연결하면 네이버·구글·유튜브 등 외부 채널에서 땡큐캠핑으로 직접 유입되는 지속적인 트래픽 경로를 확보할 수 있습니다.</p>
+      </div>
+      <div>
+        <h3 class="sub" style="margin-top:0">④ 캠핑 브랜드와의 협업 사업 확대</h3>
+        <p class="prose">향후 서포터즈를 대상으로 캠핑용품 체험단 및 다양한 기관·브랜드 제휴 사업을 운영할 수 있습니다.</p>
+      </div>
+    </div>
+    <div class="table-wrap mt16">
+      <table>
+        <thead><tr><th scope="col">협업 대상</th><th scope="col">사업 내용</th></tr></thead>
+        <tbody>
+          <tr><td>캠핑용품 제조사</td><td>신제품 체험단</td></tr>
+          <tr><td>캠핑장</td><td>신규 시설 홍보</td></tr>
+          <tr><td>지자체</td><td>지역 관광 및 축제 홍보</td></tr>
+          <tr><td>산림복지 관련 기관</td><td>숲체험 프로그램 홍보</td></tr>
+          <tr><td>장비 대여 업체</td><td>렌탈 서비스 체험</td></tr>
+          <tr><td>차량 렌트 업체</td><td>캠핑 연계 차량 체험</td></tr>
+          <tr><td>식품 브랜드</td><td>캠핑 밀키트 체험</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">장기적으로는 땡큐캠핑이 직접 운영하는 캠핑 전문 인플루언서 마케팅 사업으로 확장할 수 있습니다.</p>
+  </section>
+
+  <section class="sec" id="s14" aria-labelledby="s14-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 14</span><span class="sec-tag">TQ_Supporters · 반드시 고려해야 할 문제점</span></p>
+      <h2 id="s14-t">12가지 리스크 대응표</h2>
+      <p class="sec-desc">운영 부담과 신뢰도 저하를 막기 위해 사전에 설계해야 할 12가지 리스크 대응 방안입니다.</p>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col" class="tbl-center">No.</th><th scope="col">예상 문제</th><th scope="col">해결 방안</th></tr></thead>
+        <tbody>
+          <tr><td class="tbl-center tbl-num">1</td><td>인기 캠핑장 예약 쏠림</td><td>동일 캠핑장 재방문 제한</td></tr>
+          <tr><td class="tbl-center tbl-num">2</td><td>비인기 캠핑장 예약 부족</td><td>추가 혜택 및 추천 노출</td></tr>
+          <tr><td class="tbl-center tbl-num">3</td><td>무료 캠핑만을 목적으로 가입</td><td>활동 실적 심사 및 재심사</td></tr>
+          <tr><td class="tbl-center tbl-num">4</td><td>낮은 콘텐츠 품질</td><td>채널별 최소 제작 기준</td></tr>
+          <tr><td class="tbl-center tbl-num">5</td><td>허위 팔로워 및 조회수</td><td>실제 인사이트 증빙자료 확인</td></tr>
+          <tr><td class="tbl-center tbl-num">6</td><td>게시물 미등록</td><td>다음 예약 자동 제한</td></tr>
+          <tr><td class="tbl-center tbl-num">7</td><td>캠핑장 제공 부담</td><td>공실 중심 사이트 제공</td></tr>
+          <tr><td class="tbl-center tbl-num">8</td><td>주말 예약 경쟁</td><td>등급별 우선 예약</td></tr>
+          <tr><td class="tbl-center tbl-num">9</td><td>운영 인력 증가</td><td>자동 알림 및 검수 시스템</td></tr>
+          <tr><td class="tbl-center tbl-num">10</td><td>홍보 효과 확인 불가</td><td>개별 추적 링크 및 예약 성과 분석</td></tr>
+          <tr><td class="tbl-center tbl-num">11</td><td>캠핑장의 과도한 홍보 요구</td><td>표준 활동 가이드 제공</td></tr>
+          <tr><td class="tbl-center tbl-num">12</td><td>협찬 후기의 신뢰도 하락</td><td>협찬 표시 및 일반 후기와 구분</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="callout warn">
+      <b>특히 주의 — 일반 평점과 서포터즈 방문기 분리 노출 (3영역)</b>
+      <p>서포터즈 콘텐츠와 일반 이용자의 예약 인증 후기를 별도로 관리하는 것을 추천합니다. 무료 숙박을 제공받은 서포터즈의 평가를 일반 고객 평점에 그대로 반영하면 캠핑장 평가에 대한 신뢰도가 떨어질 수 있습니다.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">노출 영역</th><th scope="col">운영 원칙</th></tr></thead>
+        <tbody>
+          <tr><td>일반 이용 후기</td><td>고객 평점 반영</td></tr>
+          <tr><td>예약 인증 후기</td><td>실제 결제 인증</td></tr>
+          <tr><td><strong>공식 서포터즈 방문기</strong></td><td>무료 숙박 명시 · 분리 관리</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="sec" id="s15" aria-labelledby="s15-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 15</span><span class="sec-tag">TQ_Supporters · 초기 시범 운영 제안</span></p>
+      <h2 id="s15-t">초기 시범 운영 제안 — 3개월 파일럿</h2>
+      <p class="sec-desc">전국 단위 일괄 오픈 대신, 포천 유식물원 등 수도권 캠핑장 중심의 3개월 파일럿으로 검증합니다.</p>
+    </header>
+
+    <div class="grid2">
+      <div>
+        <h3 class="mini" style="margin-top:0">시범 운영 권장 규모</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">구분</th><th scope="col">권장 규모</th></tr></thead>
+            <tbody>
+              <tr><td>시범 운영 기간</td><td><strong>3개월</strong></td></tr>
+              <tr><td>참여 캠핑장</td><td><strong>30개</strong></td></tr>
+              <tr><td>모집 서포터즈</td><td><strong>100명</strong></td></tr>
+              <tr><td>└ 인스타그램</td><td>40명</td></tr>
+              <tr><td>└ 네이버 블로그</td><td>40명</td></tr>
+              <tr><td>└ 유튜브</td><td>20명</td></tr>
+              <tr><td>월 제공 가능 건수</td><td>약 130건</td></tr>
+              <tr><td>월 목표 방문 건수</td><td>70~90건</td></tr>
+              <tr><td>3개월 목표 콘텐츠</td><td><strong>200~250건</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="mini" style="margin-top:0">서포터즈 100명 채널별 구성 비율</h3>
+        <div class="seg" role="img" aria-label="인스타그램 40명, 네이버 블로그 40명, 유튜브 20명">
+          <span class="s1" style="width:40%">인스타 40명</span>
+          <span class="s2" style="width:40%">블로그 40명</span>
+          <span class="s3" style="width:20%">유튜브 20</span>
+        </div>
+        <div class="seg-legend"><span><b>40%</b> 인스타그램 · 시각적 확산력</span><span><b>40%</b> 블로그 · 검색 유입</span><span><b>20%</b> 유튜브 · 고관여 체류형 영상</span></div>
+        <p class="note">시각적 확산력이 높은 인스타그램과 검색 유입에 강한 블로그를 각 40% 배치하고, 고관여 체류형 영상 콘텐츠를 위한 유튜브를 20% 구성합니다.</p>
+
+        <h3 class="mini">시범 운영 핵심 성과지표 (KPI) 7종</h3>
+        <div class="metrics" style="margin-top:8px">
+          <div class="metric"><span>월 서포터즈 활동률</span><b>70% 이상</b></div>
+          <div class="metric"><span>콘텐츠 정상 제출률</span><b>95% 이상</b></div>
+          <div class="metric"><span>콘텐츠 기한 내 제출률</span><b>90% 이상</b></div>
+          <div class="metric"><span>최초 검수 통과율</span><b>85% 이상</b></div>
+          <div class="metric"><span>참여 캠핑장 만족도</span><b>80% 이상</b></div>
+          <div class="metric"><span>캠핑장 재참여 의향</span><b>80% 이상</b></div>
+          <div class="metric accent"><span>무단 미방문율(노쇼)</span><b>2% 이하</b></div>
+        </div>
+        <p class="note">비즈니스 검증 지표 — 캠핑장별 상세페이지 유입수, 예약 전환율, 실제 예약 매출(유입·전환·매출)을 함께 측정해 전국 확대 여부를 판단합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="s16" aria-labelledby="s16-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 16</span><span class="sec-tag">TQ_Supporters · 서포터즈 모집공고 초안</span></p>
+      <h2 id="s16-t">땡큐캠핑 공식 서포터즈 1기 모집공고 초안</h2>
+      <p class="sec-desc">실제 땡큐캠핑 회원에게 노출할 모집 랜딩페이지·공고문 구성 시안입니다. 그대로 복사해 다듬어 쓰세요.</p>
+    </header>
+    <div class="copybar">
+      <h3>모집공고 초안 (텍스트)</h3>
+      <button type="button" class="btn js-copy" data-copy-target="notice-block">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span class="btn-label">문구 복사</span>
+      </button>
+    </div>
+    <pre class="copyblock" id="notice-block">땡큐캠핑 공식 서포터즈 1기 모집
+
+매월 떠나는 2박 3일 무료 캠핑!
+캠핑을 즐기고, 당신만의 이야기를 들려주세요.
+
+아름다운 자연 속에서의 특별한 하루, 가족과 함께하는 소중한 시간, 나만 알고 싶은 캠핑장의 매력을 더 많은 캠퍼와 나누어 주세요. 땡큐캠핑과 함께 새로운 캠핑 문화를 만들어 갈 공식 서포터즈를 모집합니다.
+
+■ 서포터즈만의 특별한 혜택
+- 매월 1회 2박 3일 무료 캠핑
+- 참여 캠핑장 직접 선택 및 예약
+- 땡큐캠핑 공식 서포터즈 자격 부여
+- 땡큐캠핑 공식 SNS 콘텐츠 소개 기회
+- 우수 서포터즈 특별 이벤트 참여 기회
+- 캠핑용품 및 신규 서비스 체험 기회
+
+■ 이런 분들을 기다립니다
+- 캠핑과 여행을 좋아하시는 분
+- 인스타그램을 활발하게 운영하시는 분
+- 네이버 블로그에 캠핑 이야기를 기록하시는 분
+- 유튜브에서 캠핑 영상을 제작하시는 분
+- 자신만의 감성과 개성으로 캠핑을 소개할 수 있는 분
+
+■ 모집 안내
+· 모집 대상: 땡큐캠핑 회원
+· 모집 인원: 총 100명 예정
+· 모집 분야: 인스타그램 · 블로그 · 유튜브
+· 모집 기간: 추후 공지
+· 활동 기간: 선정일로부터 6개월 예정
+· 선정 방법: SNS 채널 및 콘텐츠 활동 심사
+· 선정 발표: 개별 안내
+
+■ 활동 방법
+STEP 01 서포터즈 신청 및 선정
+STEP 02 원하는 참여 캠핑장 검색
+STEP 03 2박 3일 무료 캠핑 예약
+STEP 04 즐거운 캠핑 및 콘텐츠 촬영
+STEP 05 퇴실 후 14일 이내 개인 SNS 게시
+STEP 06 땡큐캠핑에 게시물 등록 및 공유
+
+■ 유의사항
+- 무료 이용은 월 1회이며 미사용 혜택은 이월되지 않습니다.
+- 캠핑장별 제공 일정 및 이용 조건이 다를 수 있습니다.
+- 추가 인원 및 선택 옵션은 별도 비용이 발생할 수 있습니다.
+- 무료 숙박 제공 사실을 게시물에 명확히 표시해야 합니다.
+- 콘텐츠 제작 및 제출 기준을 준수해야 합니다.
+- 활동규정 위반이 3회 누적되면 서포터즈 자격이 박탈됩니다.
+- 콘텐츠 미작성 또는 최종 미공유 시 자격이 박탈될 수 있습니다.
+- 등록한 콘텐츠는 사전에 동의한 범위에서 땡큐캠핑과 해당 캠핑장의 홍보에 활용됩니다.
+
+“캠핑을 사랑하는 당신의 이야기가 누군가의 다음 여행이 됩니다.”</pre>
+  </section>
+
+  <section class="sec" id="s17" aria-labelledby="s17-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">원문 17</span><span class="sec-tag">TQ_Supporters · 최종 의견</span></p>
+      <h2 id="s17-t">최종 의견 — 통합 마케팅 패키지 4대 기둥</h2>
+      <p class="sec-desc">땡큐캠핑 플랫폼 고도화 방향에 맞춘 통합 마케팅 패키지 전략과 핵심 성과 지표 제언입니다.</p>
+    </header>
+    <p class="prose">대표님께서 추진하고 계신 땡큐캠핑 플랫폼 고도화 방향을 고려하면 이번 서포터즈 사업은 우선순위를 높게 설정할 가치가 있습니다. 특히 다음 네 가지 사업을 하나의 통합 마케팅 서비스로 묶는 것을 추천합니다.</p>
+    <ol class="tracks mt16">
+      <li class="track"><span class="track-num">PILLAR 01</span><div><b>캠핑장 홈페이지 제작</b><p>검색 노출 기반 확보</p></div></li>
+      <li class="track"><span class="track-num">PILLAR 02</span><div><b>서포터즈 운영</b><p>외부 홍보 콘텐츠 지속 생산</p></div></li>
+      <li class="track"><span class="track-num">PILLAR 03</span><div><b>캠핑장 할인쿠폰</b><p>방문 고객의 예약 전환 유도</p></div></li>
+      <li class="track"><span class="track-num">PILLAR 04</span><div><b>캠핑장 관리자 대시보드</b><p>마케팅 성과 및 매출 분석</p></div></li>
+    </ol>
+    <div class="callout">
+      <b>핵심 제언 — 최종 KPI는 ‘예약 증가액과 추가 수익’</b>
+      <p>서포터즈 사업의 최종 성과지표는 콘텐츠 생산량보다 실제 캠핑장 예약 증가액과 추가 수익이어야 합니다. 이를 위해 최초 개발 단계부터 서포터즈별·캠핑장별 전용 예약 추적 링크를 생성하고, 콘텐츠를 통해 발생한 유입과 예약을 정확히 측정할 수 있도록 설계해야 합니다.</p>
+    </div>
+    <div class="callout warn">
+      <b>향후 실적 중심 캠핑장 영업 제안 메시지</b>
+      <p><strong>“땡큐캠핑은 캠핑장 예약부터 홍보, 콘텐츠 제작, 고객 유입, 할인 마케팅, 예약 성과 분석까지 지원합니다.”</strong></p>
+      <p>이것이 땡큐캠핑이 향후 캠핑장 예약 플랫폼 시장에서 확보해야 할 중요한 경쟁력이라고 판단합니다.</p>
+    </div>
+  </section>
+</section>
+
+<!-- ============ TAB 3 ============ -->
+<section class="view" id="view-3" role="tabpanel" aria-labelledby="tab-3" hidden>
+
+  <section class="sec" id="t3-1" aria-labelledby="t3-1-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">1호 모델</span><span class="sec-tag">TQ_marketing + TQ_71 · 포천 유식물원</span></p>
+      <h2 id="t3-1-t">포천 유식물원 캠핑장 활성화 및 통합 마케팅 운영계획안</h2>
+      <p class="sec-desc">땡큐캠핑이 보유한 예약 데이터와 플랫폼 마케팅 역량을 결합해, 20만 평의 자연을 품은 포천 유식물원 캠핑장의 실질적인 매출 성장을 만들고 캠핑장 마케팅 운영 대행 사업의 첫 번째 성공사례를 구축합니다.</p>
+    </header>
+    <div class="metrics">
+      <div class="metric"><span>평일 예약률 초기 3개월 목표</span><b>+10%p</b></div>
+      <div class="metric"><span>예약률 +10%p 시 월 추가 기여이익</span><b>+1,120만원</b></div>
+      <div class="metric"><span>캠핑장 상세페이지 방문자 목표</span><b>+50%</b></div>
+      <div class="metric accent"><span>RevPAS 판매 가능 사이트당</span><b>+10%</b></div>
+    </div>
+    <p class="note">TARGET SEASON — 2026.12 착수 → 2027 봄 시즌 확보 · CORE MODEL — 데이터 기반 통합 마케팅 운영 대행 · PARTNERSHIP — 땡큐캠핑 × 포천 유식물원 캠핑장</p>
+
+    <div class="grid2 mt24">
+      <div>
+        <h3 class="mini" style="margin-top:0">사업 추진 목적</h3>
+        <p class="prose">단순 노출 홍보를 넘어, 예약 데이터와 플랫폼 기능을 결합해 캠핑장의 실질 매출을 키우고 제휴 캠핑장 전반으로 확장 가능한 성장 대행 모델을 검증합니다.</p>
+        <ul class="clean mt8">
+          <li>데이터 기반 예약률·수익성 동시 개선</li>
+          <li>프리미엄 캠핑장 브랜드 가치 및 재방문율 제고</li>
+          <li>제휴 캠핑장 확장형 신규 수익모델 표준화</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mini" style="margin-top:0">현재 운영 구조의 한계</h3>
+        <ul class="clean">
+          <li>네이버 플레이스 중심의 단일 홍보 의존</li>
+          <li>땡큐캠핑을 통한 단순 예약 및 결제 기능 위주 활용</li>
+          <li>신규 고객 유입 채널의 다양성 부족</li>
+          <li>예약률에 따른 탄력적인 프로모션 운영 부족</li>
+          <li>기존 방문 고객의 재방문 유도 활동 부족</li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub">AS-IS → TO-BE 요약</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">구분</th><th scope="col">현재 (AS-IS)</th><th scope="col">개선 방향 (TO-BE)</th></tr></thead>
+        <tbody>
+          <tr><td>홍보 채널</td><td>네이버 플레이스 중심</td><td>온라인 통합 마케팅</td></tr>
+          <tr><td>고객 유입</td><td>검색 고객 중심</td><td>검색·SNS·플랫폼 추천</td></tr>
+          <tr><td>가격 정책</td><td>기본 판매가격 중심</td><td>예약률 기반 할인 정책</td></tr>
+          <tr><td>고객 관리</td><td>예약 및 이용 관리</td><td>신규·재방문·VIP 고객 관리</td></tr>
+          <tr><td>콘텐츠</td><td>시설 및 이용 안내</td><td>체험·감성·계절별 콘텐츠</td></tr>
+          <tr><td>마케팅</td><td>개별 홍보</td><td>데이터 기반 통합 운영</td></tr>
+          <tr><td>성과 관리</td><td>예약 현황 확인</td><td>채널별 매출 및 수익성 분석</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <b>포천 유식물원의 핵심 경쟁력</b>
+      <p>약 20만 평 규모의 식물원과 잣나무 숲, 청정 계곡, 오토캠핑·글램핑·펜션을 갖춘 복합 캠핑장입니다. 가격을 전면에 내세우기보다 <strong>자연환경을 방문 이유</strong>로 만들고, 할인은 예약을 결정하는 마지막 수단으로 활용하는 전략이 프리미엄 브랜드를 지키는 핵심입니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="t3-2" aria-labelledby="t3-2-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">실물 샘플</span><span class="sec-tag">TQ_71 · 포천 유식물원 홈페이지 (cseq 71)</span></p>
+      <h2 id="t3-2-t">TQ_71 실물 샘플 현황</h2>
+      <p class="sec-desc">실제 공개된 샘플 홈페이지에서 확인한 시설·요금·후기 수치입니다. 영업 자료와 현장 안내에 그대로 쓸 수 있습니다.</p>
+    </header>
+    <div class="table-wrap">
+      <table class="tbl-key">
+        <thead><tr><th scope="col">항목</th><th scope="col">확인 내용</th></tr></thead>
+        <tbody>
+          <tr><td>오토캠핑</td><td>잣나무 숲 오토캠핑 · 장박 · 사이트 규격 <strong>5.0m × 8.0m (파쇄석+데크)</strong> · 주차장 주차 · 현장 선착순 배정(패밀리존, 하늘사이트, 하늘정원)</td></tr>
+          <tr><td>기준 인원</td><td>기준 성인 2인 + 미성년 2인 (최대 4인)</td></tr>
+          <tr><td>입 · 퇴실</td><td>입실 13:00 / 퇴실 12:00 (전기 600W 이하)</td></tr>
+          <tr><td>이용 요금</td><td><strong>평일 50,000원 / 주말(토) 60,000원</strong></td></tr>
+          <tr><td>글램핑</td><td>스페셜 글램핑 · 돈키호테 글램핑 (TV·와이파이 구비, 독립 데크)</td></tr>
+          <tr><td>펜션</td><td>북유럽풍 <strong>펜션 스케치 13동</strong> (커플 2인실 ~ 가족 4인실)</td></tr>
+          <tr><td>반려견</td><td><strong>10kg 이하</strong> 반려견 동반 가능</td></tr>
+          <tr><td>실제 방문후기</td><td><strong>612건</strong> · 실사 리뷰 사진 <strong>777장</strong> (땡큐캠핑 cseq 71, 5.0점)</td></tr>
+          <tr><td>도로명 주소</td><td><strong>경기도 포천시 신북면 간자동길 138-100 (삼정리)</strong></td></tr>
+          <tr><td>문의 전화</td><td>010-4075-4713 / 0507-1387-4713</td></tr>
+          <tr><td>예약 오픈</td><td>매월 10일 오전 10시, 2개월 단위 오픈 (땡큐캠핑)</td></tr>
+          <tr><td>매점 운영</td><td>일~목 ~16:30 / 금·토 ~21:00 (점심 12:00~13:00)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn">
+      <b>홈페이지 안내 공지 — 반드시 확인</b>
+      <p>“2024년 10월 31일부로 <strong>F사이트(나홀로존), V사이트(데크), 3개수대는 폐쇄</strong>되어 운영되지 않습니다.” — TQ_marketing의 V데크 홍보 문구와 충돌하므로 홍보·촬영 전 현장 확인이 필수입니다. 도로명·이용요금·후기 수치는 영업 제안서에 바로 인용할 수 있습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec" id="t3-3" aria-labelledby="t3-3-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">홈페이지 · SEO</span><span class="sec-tag">TQ_marketing</span></p>
+      <h2 id="t3-3-t">홈페이지 12메뉴 · SEO 키워드 9유형 · TECH SEO 9항목</h2>
+      <p class="sec-desc">단순 소개용 단일 페이지가 아닌, 구역·테마·계절별 검색 의도에 대응하는 개별 페이지로 구성합니다.</p>
+    </header>
+    <div class="grid2">
+      <div>
+        <h3 class="mini" style="margin-top:0">홈페이지 메뉴 구성 12개</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">메뉴</th><th scope="col">주요 콘텐츠</th></tr></thead>
+            <tbody>
+              <tr><td>메인</td><td>대표 영상, 계절별 풍경, 예약하기</td></tr>
+              <tr><td>유식물원 소개</td><td>식물원, 숲, 계곡, 브랜드 스토리</td></tr>
+              <tr><td>캠핑사이트</td><td>구역별 사진, 특징, 크기, 이용 조건</td></tr>
+              <tr><td>글램핑</td><td>객실별 정보 및 시설</td></tr>
+              <tr><td>펜션</td><td>객실별 정보 및 시설</td></tr>
+              <tr><td>캠핑장 배치도</td><td>사이트 위치 및 편의시설 안내</td></tr>
+              <tr><td>즐길거리</td><td>산책로, 물놀이, 체험 프로그램</td></tr>
+              <tr><td>포천 여행</td><td>주변 관광지, 맛집, 축제</td></tr>
+              <tr><td>이용후기</td><td>실제 방문객 후기 및 사진</td></tr>
+              <tr><td>이벤트</td><td>할인쿠폰, 기획전, 행사</td></tr>
+              <tr><td>이용안내</td><td>요금, 입퇴실, 환불 및 이용수칙</td></tr>
+              <tr><td>실시간 예약</td><td>땡큐캠핑 예약 연동</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">※ 단일 페이지 제작 비추천 — 계곡 캠핑장, 잣나무 숲 캠핑장, 글램핑 등 검색 목적에 대응하는 개별 페이지를 구성해야 검색 노출 기회가 넓어집니다. 검색 순위와 노출은 보장되지 않으므로 별도 지표로 지속 추적합니다.</p>
+      </div>
+      <div>
+        <h3 class="mini" style="margin-top:0">SEO 검색 키워드 전략 9유형</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">유형</th><th scope="col">주요 검색 키워드</th></tr></thead>
+            <tbody>
+              <tr><td>브랜드 검색</td><td>포천 유식물원, 유식물원 캠핑장</td></tr>
+              <tr><td>지역 검색</td><td>포천 캠핑장, 경기도 캠핑장</td></tr>
+              <tr><td>자연환경</td><td>서울 근교 숲속 캠핑장, 잣나무숲 캠핑장</td></tr>
+              <tr><td>가족 고객</td><td>아이와 가기 좋은 포천 캠핑장</td></tr>
+              <tr><td>여름 시즌</td><td>포천 계곡 캠핑장, 그늘 많은 캠핑장</td></tr>
+              <tr><td>가을 시즌</td><td>포천 단풍 캠핑장, 가을 감성 캠핑</td></tr>
+              <tr><td>커플 고객</td><td>포천 커플 캠핑장, 노키즈 캠핑장</td></tr>
+              <tr><td>캠핑 입문자</td><td>포천 글램핑, 서울 근교 글램핑</td></tr>
+              <tr><td>가격 혜택</td><td>포천 평일 캠핑장 할인</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="mini">TECH SEO 구축 9대 항목</h3>
+        <ul class="clean">
+          <li>구글 Search Console 등록</li>
+          <li>네이버 서치어드바이저 등록</li>
+          <li>사이트맵 및 검색 수집 설정</li>
+          <li>페이지별 검색 제목 및 설명 구성</li>
+          <li>캠핑장 및 숙박시설 구조화 데이터 적용</li>
+          <li>모바일 최적화 및 이미지 용량 개선</li>
+          <li>구역별 독립 상세페이지 제작</li>
+          <li>계절별 콘텐츠 지속 업데이트</li>
+          <li>예약 버튼 클릭 및 유입경로 분석</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="t3-4" aria-labelledby="t3-4-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">매체 · 콘텐츠</span><span class="sec-tag">TQ_marketing</span></p>
+      <h2 id="t3-4-t">10대 매체 운영 주기 &amp; 인스타그램 콘텐츠 편성 비율</h2>
+    </header>
+    <div class="grid2">
+      <div>
+        <h3 class="mini" style="margin-top:0">10대 온라인 매체별 운영계획</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">매체</th><th scope="col">운영 내용</th><th scope="col">권장 주기</th></tr></thead>
+            <tbody>
+              <tr><td>네이버 플레이스</td><td>사진, 소식, 예약, 이용정보</td><td>주 1~2회</td></tr>
+              <tr><td>공식 홈페이지</td><td>검색 유입 및 브랜드 소개</td><td>상시</td></tr>
+              <tr><td>인스타그램</td><td>감성 사진, 릴스, 이벤트</td><td>주 3회</td></tr>
+              <tr><td>네이버 블로그</td><td>상세 정보, 이용 팁, 계절 콘텐츠</td><td>주 1~2회</td></tr>
+              <tr><td>구글 지도</td><td>업체정보, 사진, 예약 링크</td><td>월 2회 점검</td></tr>
+              <tr><td>유튜브 쇼츠</td><td>캠핑장 영상 및 사이트 투어</td><td>주 1회</td></tr>
+              <tr><td>고캠핑</td><td>공식 등록정보 최신화</td><td>분기별 점검</td></tr>
+              <tr><td>인플루언서</td><td>방문 체험 콘텐츠</td><td>월 2팀 내외</td></tr>
+              <tr><td>카카오맵</td><td>위치 및 업체정보 관리</td><td>월 1회 점검</td></tr>
+              <tr><td>캠핑 커뮤니티</td><td>행사 및 체험단 운영</td><td>월 1~2회</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="mini" style="margin-top:0">인스타그램 콘텐츠 편성 비율</h3>
+        <div class="seg" role="img" aria-label="자연환경 40%, 사이트·시설 25%, 고객 후기 15%, 주변 여행 10%, 할인·이벤트 10% 이내">
+          <span class="s1" style="width:40%">자연 40</span>
+          <span class="s2" style="width:25%">시설 25</span>
+          <span class="s3" style="width:15%">후기 15</span>
+          <span class="s3" style="width:10%;background:#C9B28A;color:#1F2421">여행 10</span>
+          <span class="s3" style="width:10%;background:var(--terra);color:#fff">할인 10</span>
+        </div>
+        <div class="seg-legend">
+          <span><b>40%</b> 자연환경·감성 비주얼</span><span><b>25%</b> 사이트·시설 큐레이션</span><span><b>15%</b> 실제 고객 후기·참여</span><span><b>10%</b> 주변 여행정보</span><span><b>10% 이내</b> 한정 할인·이벤트</span>
+        </div>
+        <p class="note">할인 게시물이 지나치게 많으면 브랜드가 저가 캠핑장으로 인식될 수 있으므로 <strong>할인·이벤트 비중을 10% 이내</strong>로 엄격히 관리합니다.</p>
+        <h3 class="mini">콘텐츠 유형별 제목 예시</h3>
+        <ul class="clean">
+          <li>자연환경 — 서울 근교에서 만나는 20만 평의 숲</li>
+          <li>사이트 소개 — 유식물원에서 나에게 맞는 캠핑 구역 찾기</li>
+          <li>감성 영상 — 아침 안개가 내려앉은 잣나무 숲</li>
+          <li>커플 캠핑 — 둘만의 조용한 시간을 위한 V데크 <span class="tag tag-warn">현장 확인 필요</span></li>
+          <li>가족 캠핑 — 아이와 함께하는 여름 계곡 캠핑</li>
+          <li>평일 캠핑 — 주말과는 다른 평일의 유식물원</li>
+          <li>계절 콘텐츠 — 이번 주 유식물원의 단풍은 어디까지 왔을까?</li>
+          <li>고객 참여 — 캠퍼들이 직접 담은 유식물원의 하루</li>
+          <li>할인 홍보 — 이번 주 빈자리 한정 특별 할인</li>
+          <li>여행 콘텐츠 — 캠핑과 함께 즐기는 포천 1박 2일 여행</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="t3-5" aria-labelledby="t3-5-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">쿠폰 · 할인</span><span class="sec-tag">TQ_marketing</span></p>
+      <h2 id="t3-5-t">업체쿠폰 12종 &amp; 예약률 기반 탄력 할인</h2>
+      <p class="sec-desc">아래 할인율과 금액은 초기 테스트를 위한 제안이며, 실제 판매가격 및 수익구조에 따라 탄력 조정합니다.</p>
+    </header>
+
+    <h3 class="sub" style="margin-top:0">5-1. 업체쿠폰 12종</h3>
+    <div class="coupon-grid">
+      <div><b>선착순 할인</b><em>5,000원</em><span>예약 오픈 활성화 · 예약 오픈 후 30팀</span></div>
+      <div><b>얼리버드</b><em>10%</em><span>조기 예약 확보 · 입실 30일 전</span></div>
+      <div><b>첫 예약 할인</b><em>5,000원</em><span>신규 고객 확보 · 유식물원 첫 방문</span></div>
+      <div><b>마감임박 할인</b><em>15~20%</em><span>공실 감소 · 입실 3일 이내</span></div>
+      <div><b>비수기 할인</b><em>15~20%</em><span>비수기 활성화 · 지정 비수기</span></div>
+      <div><b>주중 할인</b><em>15%</em><span>평일 활성화 · 일~목 입실 지정일</span></div>
+      <div><b>재방문 할인</b><em>10%</em><span>재방문 확대 · 퇴실 후 90일 이내</span></div>
+      <div><b>VIP 할인</b><em>15%</em><span>충성고객 확보 · 연간 3회 이상 방문</span></div>
+      <div><b>후기 작성 할인</b><em>3,000원</em><span>후기 확보 · 실제 이용 후기 작성</span></div>
+      <div><b>베스트 후기</b><em>20,000원</em><span>우수 콘텐츠 확보 · 월간 우수 후기 선정</span></div>
+      <div><b>찜 고객 할인</b><em>3,000원</em><span>관심 고객 확보 · 캠핑장 찜 완료</span></div>
+      <div><b>알림받기 할인</b><em>3,000원</em><span>잠재고객 확보 · 알림 신청 고객</span></div>
+    </div>
+    <p class="tbl-note">투명한 후기 운영 원칙 — 후기 혜택은 긍정적인 평가를 조건으로 지급하지 않고, 실제 이용 경험과 정보의 충실도를 기준으로 공정하게 운영합니다.</p>
+
+    <h3 class="sub">5-2. 예약률 기반 탄력 할인 시뮬레이터 (Yield Management)</h3>
+    <div class="tool">
+      <div class="tool-split">
+        <div>
+          <div class="slider-row"><label for="ym-d">입실일까지 남은 기간</label><span class="sr-val"><output id="ym-d-out">D-7</output></span><input id="ym-d" type="range" min="1" max="30" step="1" value="7"></div>
+          <div class="slider-row"><label for="ym-rate">현재 해당 날짜·구역 예약률</label><span class="sr-val"><output id="ym-rate-out">42%</output></span><input id="ym-rate" type="range" min="0" max="100" step="1" value="42"></div>
+          <p class="note">정상가격으로 예약할 고객에게 불필요한 할인이 나가지 않도록, 잔여 기간(D-day)과 현재 예약률에 따라 할인 폭과 프로모션을 정밀하게 제어합니다.</p>
+        </div>
+        <div>
+          <div class="result-box" id="ym-result">
+            <span class="rb-label">권장 액션 · <span id="ym-bucket">D-7 · 50% 미만 구간</span></span>
+            <span class="rb-big" id="ym-big">10~15% 할인</span>
+            <span class="rb-sub" id="ym-action">땡큐캠핑 검색광고·기획전 집중 노출 및 할인 병행</span>
+          </div>
+          <p class="note">※ 초기 가설이며, 성수기·비수기·요일·상품별 과거 예약 추이를 분석한 후 최종 기준을 확정합니다.</p>
+        </div>
+      </div>
+      <div class="table-wrap mt16">
+        <table class="table-mini">
+          <thead><tr><th scope="col">입실일까지 남은 기간</th><th scope="col">예약률</th><th scope="col">마케팅 실행</th><th scope="col">권장 할인율</th></tr></thead>
+          <tbody>
+            <tr><td>D-30</td><td>20% 미만</td><td>얼리버드 프로모션</td><td>10%</td></tr>
+            <tr><td>D-14</td><td>40% 미만</td><td>관심 고객 대상 쿠폰</td><td>10%</td></tr>
+            <tr><td>D-7</td><td>50% 미만</td><td>검색광고·기획전 집중</td><td>10~15%</td></tr>
+            <tr><td>D-3</td><td>60% 미만</td><td>마감임박 할인</td><td>15~20%</td></tr>
+            <tr><td>D-1</td><td>70% 미만</td><td>잔여 사이트 특가</td><td>최대 25%</td></tr>
+            <tr><td>전 기간</td><td>80% 이상</td><td>일반 할인 중단</td><td>정상가</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid2 mt24">
+        <div>
+          <h3 class="mini" style="margin-top:0">할인 운영 8대 원칙</h3>
+          <ul class="clean">
+            <li>쿠폰 중복 사용 제한</li>
+            <li>성수기 및 연휴 할인 제외</li>
+            <li>예약률이 높은 구역 할인 제외</li>
+            <li>할인 대상 사이트 수량 제한</li>
+            <li>판매 최저가격 설정</li>
+            <li>할인 비용의 월별 한도 설정</li>
+            <li>취소 후 재예약 할인 악용 방지</li>
+            <li>예약률 회복 시 할인 즉시 종료</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="mini" style="margin-top:0">땡큐캠핑 자체 마케팅 10수단</h3>
+          <div class="chips">
+            <span class="chip">검색광고</span><span class="chip">메인 배너</span><span class="chip">기획전</span><span class="chip">추천테마</span><span class="chip">이벤트 캠핑</span><span class="chip">앱 푸시</span><span class="chip">찜 고객 알림</span><span class="chip">최근 본 고객</span><span class="chip">Q매거진</span><span class="chip">사진 콘테스트</span>
+          </div>
+          <p class="note">앱 푸시, 최근 본 고객 타기팅 등은 현재 플랫폼 구현 범위와 고객의 마케팅 수신 동의 여부를 확인해 적법하게 적용합니다. 향후 이 탄력 할인 로직을 땡큐캠핑의 자동 할인·매출관리(RMS) 서비스로 발전시켜 전 제휴 캠핑장에 공급하는 것을 권장합니다.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="t3-6" aria-labelledby="t3-6-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">상품 · CRM</span><span class="sec-tag">TQ_marketing</span></p>
+      <h2 id="t3-6-t">계절 캘린더 · 추진 사업 연계 · 고객 여정과 자동 CRM</h2>
+    </header>
+    <div class="grid2">
+      <div>
+        <h3 class="mini" style="margin-top:0">6-1. 계절별 테마 마케팅 캘린더</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">시기</th><th scope="col">테마</th><th scope="col">내용</th></tr></thead>
+            <tbody>
+              <tr><td>1~2월</td><td>겨울 숲 힐링 캠핑</td><td>동계 캠핑, 장박 프로모션</td></tr>
+              <tr><td>3~4월</td><td>봄을 만나는 캠핑</td><td>봄꽃 산책, 숲해설</td></tr>
+              <tr><td>5월</td><td>가정의 달 가족 캠핑</td><td>어린이 자연체험</td></tr>
+              <tr><td>6월</td><td>초록빛 숲속 캠핑</td><td>산림욕, 평일 캠핑</td></tr>
+              <tr><td>7~8월</td><td>계곡과 함께하는 여름휴가</td><td>물놀이, 가족 캠핑</td></tr>
+              <tr><td>9월</td><td>가을 감성 캠핑</td><td>캠핑스쿨, 브랜드 체험</td></tr>
+              <tr><td>10월</td><td>단풍 캠핑 페스티벌</td><td>사진전, 숲체험</td></tr>
+              <tr><td>11월</td><td>조용한 늦가을 캠핑</td><td>커플 및 5060 캠핑</td></tr>
+              <tr><td>12월</td><td>겨울 감성 캠핑</td><td>크리스마스, 송년 캠핑</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="mini" style="margin-top:0">6-2. 땡큐캠핑 추진 사업 연계 (10개 프로그램)</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">프로그램</th><th scope="col">내용 · 기대효과</th></tr></thead>
+            <tbody>
+              <tr><td>산림복지진흥원 숲체험 <span class="tag tag-ess">우선</span></td><td>숲해설·자연공예 · 가족 고객 확대</td></tr>
+              <tr><td>스노우라인 장비대여 <span class="tag tag-ess">우선</span></td><td>장비 없이 즐기는 오토캠핑 패키지 · 입문 고객 확보</td></tr>
+              <tr><td>캠핑 브랜드 협업</td><td>신제품 체험 및 캠핑스쿨 · 행사 수요 확보</td></tr>
+              <tr><td>LNT Korea</td><td>친환경 캠핑 교육·행사 · 브랜드 이미지 강화</td></tr>
+              <tr><td>5060 낭만캠핑</td><td>평일 중심 중장년 맞춤 · 주중 공실 감소</td></tr>
+              <tr><td>조인캠핑</td><td>솔로·소규모 캠핑 모임 · 신규 수요 창출</td></tr>
+              <tr><td>TourAPI</td><td>포천 관광지·축제 연계 · 체류기간 확대</td></tr>
+              <tr><td>캠핑 사진전</td><td>사계절 사진전 · 홍보 콘텐츠 확보</td></tr>
+              <tr><td>모빌러그 차량 렌트</td><td>차량+캠핑 모빌리티 상품 · 비보유 고객 유입</td></tr>
+              <tr><td>스마트 캠핑장</td><td>사전체크인·스마트 시설 안내 · 이용 만족도 개선</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">각 파트너와의 협의 및 현장 운영 가능성을 전제로 한 제안입니다. 숲체험 프로그램과 스노우라인 장비대여는 최우선 검토 가치가 높습니다.</p>
+      </div>
+    </div>
+
+    <div class="grid2 mt24">
+      <div>
+        <h3 class="mini" style="margin-top:0">9단계 고객 여정</h3>
+        <ol class="numlist">
+          <li><b>인지</b><span>캠핑장 검색 → 홈페이지·블로그·SNS</span></li>
+          <li><b>관심</b><span>상세페이지 방문 → 시설 소개·실제 후기</span></li>
+          <li><b>비교</b><span>찜·최근 본 캠핑장 → 관심 고객 할인</span></li>
+          <li><b>예약</b><span>날짜·상품 선택 → 첫 예약·얼리버드 쿠폰</span></li>
+          <li><b>방문 전</b><span>캠핑 준비 → 날씨·준비 TIP·관광정보</span></li>
+          <li><b>방문 중</b><span>캠핑장 이용 → 사전체크인·시설 안내</span></li>
+          <li><b>퇴실 후</b><span>이용 경험 공유 → 사진 후기 이벤트</span></li>
+          <li><b>재방문</b><span>다음 캠핑 계획 → 재방문 할인쿠폰</span></li>
+          <li><b>충성고객 (VIP)</b><span>반복 방문 → VIP 혜택·우선 예약</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="mini" style="margin-top:0">7개 자동 CRM 터치포인트</h3>
+        <ol class="numlist">
+          <li><b>찜 등록 후 3일</b><span>관심 고객 전용 예약 혜택 안내</span></li>
+          <li><b>예약 오픈일</b><span>신규 예약 일정 및 얼리버드 혜택</span></li>
+          <li><b>입실 3일 전</b><span>날씨 예보와 캠핑 준비 안내</span></li>
+          <li><b>입실 당일</b><span>사전체크인 및 시설 이용 안내</span></li>
+          <li><b>퇴실 다음 날</b><span>실제 이용 후기 작성 요청</span></li>
+          <li><b>퇴실 30일 후</b><span>재방문 특별 할인 쿠폰 발송</span></li>
+          <li><b>퇴실 90일 후</b><span>계절별 캠핑 콘텐츠 및 혜택 안내</span></li>
+        </ol>
+        <p class="note">고객 경험 보호 원칙 — 이미 예약이 완료된 고객에게는 동일 일정의 추가 할인 광고가 발송되지 않도록 필터링해 가격 신뢰도 훼손과 취소 후 재예약 문제를 원천 차단합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="t3-7" aria-labelledby="t3-7-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">실행 · 예산</span><span class="sec-tag">TQ_marketing</span></p>
+      <h2 id="t3-7-t">2026.12 ~ 2027.03 6단계 로드맵 · 주간 루틴 · 예산</h2>
+      <p class="sec-desc">2026년 12월을 기준으로 2027년 봄 시즌 예약 확보를 최우선 목표로 6단계 집중 로드맵과 주간 운영 루틴을 가동합니다.</p>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">시기</th><th scope="col">단계</th><th scope="col">핵심 실행</th></tr></thead>
+        <tbody>
+          <tr><td>2026년 12월 하반기</td><td>1단계 · 데이터 진단 &amp; 실사</td><td>기존 예약 데이터 분석 및 현장 조사</td></tr>
+          <tr><td>2027년 1월 1~2주</td><td>2단계 · 인프라 &amp; 비주얼 구축</td><td>공식 홈페이지 구축, 사진 및 드론 영상 촬영</td></tr>
+          <tr><td>2027년 1월 3~4주</td><td>3단계 · 채널 정비 &amp; SEO</td><td>SNS 정비, 검색엔진 등록, 초기 콘텐츠 게시</td></tr>
+          <tr><td>2027년 2월 1~2주</td><td>4단계 · 조기 예약 점화</td><td>봄 시즌 얼리버드 및 첫 예약 프로모션</td></tr>
+          <tr><td>2027년 2월 3~4주</td><td>5단계 · 매체 확산 &amp; 전환</td><td>기획전, 검색광고, 인플루언서 협업</td></tr>
+          <tr><td>2027년 3월</td><td>6단계 · 체험 확장 &amp; 검증</td><td>숲체험 행사, 평일 할인, 3개월 성과 분석</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">주간 표준 운영 업무</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">요일</th><th scope="col">업무</th></tr></thead>
+        <tbody>
+          <tr><td>월요일</td><td>전주 예약률·매출·광고 성과 분석</td></tr>
+          <tr><td>화요일</td><td>향후 30일 공실 및 할인 정책 결정</td></tr>
+          <tr><td>수요일</td><td>블로그·인스타그램 정기 콘텐츠 게시</td></tr>
+          <tr><td>목요일</td><td>주말 잔여 사이트 마감임박 프로모션</td></tr>
+          <tr><td>금요일</td><td>주말 현장 안내 및 실시간 콘텐츠</td></tr>
+          <tr><td>토·일요일</td><td>현장 사진 확보 및 고객 반응 확인</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid2 mt24">
+      <div>
+        <h3 class="mini" style="margin-top:0">초기 구축비 — 480만~850만원</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">항목</th><th scope="col">예상 비용</th></tr></thead>
+            <tbody>
+              <tr><td>공식 홈페이지 제작</td><td>300만~500만원</td></tr>
+              <tr><td>사진 및 드론 영상 촬영</td><td>100만~200만원</td></tr>
+              <tr><td>SNS 채널 정비 및 디자인</td><td>30만~50만원</td></tr>
+              <tr><td>검색 최적화 및 분석 환경 구축</td><td>50만~100만원</td></tr>
+              <tr><td><strong>합계</strong></td><td><strong>480만~850만원</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div>
+        <h3 class="mini" style="margin-top:0">월간 운영비 — 월 200만원 (예시)</h3>
+        <ul class="clean">
+          <li>네이버 검색광고 (25%) 50만원</li>
+          <li>블로그 및 SNS 콘텐츠 제작 (25%) 50만원</li>
+          <li>인스타그램 광고 (15%) 30만원</li>
+          <li>인플루언서 협업 (15%) 30만원</li>
+          <li>이벤트 및 경품 (10%) 20만원</li>
+          <li>기타 운영비 (10%) 20만원</li>
+        </ul>
+        <p class="note">내부 사업 검토를 위한 가정 예산이며 실제 외주 견적·확정 비용은 아닙니다. 초기에는 월 100만~200만원으로 효율을 테스트하고, 실제 예약 전환 실적이 확인된 채널에 예산을 집중합니다. 내부 인건비, 자체 광고 매체 기회비용, 쿠폰 할인 부담액은 별도 산정합니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="t3-8" aria-labelledby="t3-8-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">수익성</span><span class="sec-tag">TQ_marketing · RevPAS / 기여이익 시뮬레이터</span></p>
+      <h2 id="t3-8-t">예약률 상승에 따른 매출 및 수익성 시뮬레이션</h2>
+      <p class="sec-desc">실제 유식물원의 운영자료 확보 전 기준으로, 판매 가능 사이트 100개 · 월 운영일 30일 · 평균 1박 60,000원 · 기존 평균 예약률 30%를 가정해 산출했습니다.</p>
+    </header>
+
+    <div class="tool">
+      <div class="chips" role="group" aria-label="예약률 상승 시나리오 빠른 선택">
+        <button type="button" class="chipbtn" data-rp-preset="5" aria-pressed="false">35% (+5%p)</button>
+        <button type="button" class="chipbtn" data-rp-preset="10" aria-pressed="true">40% (+10%p)</button>
+        <button type="button" class="chipbtn" data-rp-preset="15" aria-pressed="false">45% (+15%p)</button>
+        <button type="button" class="chipbtn" data-rp-preset="20" aria-pressed="false">50% (+20%p)</button>
+        <button type="button" class="chipbtn" data-rp-preset="30" aria-pressed="false">60% (+30%p)</button>
+      </div>
+      <div class="tool-split mt16">
+        <div>
+          <div class="slider-row"><label for="rp-sites">판매 가능 사이트 수</label><span class="sr-val"><output id="rp-sites-out">100</output>개</span><input id="rp-sites" type="range" min="20" max="300" step="10" value="100"></div>
+          <div class="slider-row"><label for="rp-price">평균 1박 판매가격</label><span class="sr-val"><output id="rp-price-out">60,000</output>원</span><input id="rp-price" type="range" min="30000" max="150000" step="5000" value="60000"></div>
+          <div class="slider-row"><label for="rp-base">기존 평균 예약률</label><span class="sr-val"><output id="rp-base-out">30</output>%</span><input id="rp-base" type="range" min="10" max="70" step="5" value="30"></div>
+          <div class="slider-row"><label for="rp-target">목표 평균 예약률</label><span class="sr-val"><output id="rp-target-out">40</output>%</span><input id="rp-target" type="range" min="15" max="90" step="5" value="40"></div>
+          <div class="slider-row"><label for="rp-disc">추가 판매분 평균 할인율</label><span class="sr-val"><output id="rp-disc-out">10</output>%</span><input id="rp-disc" type="range" min="0" max="30" step="5" value="10"></div>
+          <div class="slider-row"><label for="rp-mkt">월 마케팅 집행비</label><span class="sr-val"><output id="rp-mkt-out">200만원</output></span><input id="rp-mkt" type="range" min="0" max="5000000" step="500000" value="2000000"></div>
+        </div>
+        <div>
+          <div class="metrics" style="margin-top:0">
+            <div class="metric"><span>예상 월 매출 (정상가 기준)</span><b id="rp-rev-target">7,200만원</b><small id="rp-rev-sub">월 1,200박 (기존 대비 +300박)</small></div>
+            <div class="metric"><span>기존 대비 월 매출 증가액</span><b id="rp-rev-add">+1,800만원</b></div>
+            <div class="metric accent"><span>추가 기여이익 (비용 차감 후)</span><b id="rp-contrib">+1,120만원</b></div>
+            <div class="metric"><span>예상 사이트당 매출 (RevPAS)</span><b id="rp-revpas">23,400원</b><small id="rp-revpas-sub">기존 18,000원 대비 +5,400원/박</small></div>
+          </div>
+          <div class="table-wrap mt16">
+            <table class="table-mini" id="rp-breakdown">
+              <thead><tr><th scope="col">추가 기여이익 계산</th><th scope="col" style="text-align:right">금액</th></tr></thead>
+              <tbody>
+                <tr><td>추가 판매</td><td class="tbl-num" id="rpb-nights">300박</td></tr>
+                <tr><td>추가 정상가 매출</td><td class="tbl-num" id="rpb-rev">+1,800만원</td></tr>
+                <tr><td>추가 판매분 평균 할인</td><td class="tbl-num" id="rpb-disc">-180만원</td></tr>
+                <tr><td>월 마케팅 비용</td><td class="tbl-num" id="rpb-mkt">-200만원</td></tr>
+                <tr><td>추가 변동비 가정 (1박 1만원)</td><td class="tbl-num" id="rpb-var">-300만원</td></tr>
+                <tr><td><strong>추가 기여이익</strong></td><td class="tbl-num"><strong id="rpb-contrib">+1,120만원</strong></td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">※ 기존 예약 고객에 대한 할인 비용, 추가 판매 수수료, 인건비 및 초기 구축비는 제외한 예시입니다. 시뮬레이션은 초기 검토용 예시 모델이며, 실제 계약 시 캠핑장의 최근 1~2년 예약 데이터와 원가 구조를 반영해 정밀 재산출합니다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid2 mt24">
+      <div>
+        <h3 class="mini" style="margin-top:0">TABLE A · 예약률 구간별 월 매출 추이 (기본 가정)</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">평균 예약률</th><th scope="col">월 판매 사이트박</th><th scope="col">월 매출</th><th scope="col">기존 대비</th></tr></thead>
+            <tbody>
+              <tr><td>30% (기준)</td><td class="tbl-num">900박</td><td class="tbl-num">5,400만원</td><td class="tbl-num">-</td></tr>
+              <tr><td>35%</td><td class="tbl-num">1,050박</td><td class="tbl-num">6,300만원</td><td class="tbl-num">+900만원</td></tr>
+              <tr><td>40% (+10%p)</td><td class="tbl-num">1,200박</td><td class="tbl-num">7,200만원</td><td class="tbl-num">+1,800만원</td></tr>
+              <tr><td>45%</td><td class="tbl-num">1,350박</td><td class="tbl-num">8,100만원</td><td class="tbl-num">+2,700만원</td></tr>
+              <tr><td>50%</td><td class="tbl-num">1,500박</td><td class="tbl-num">9,000만원</td><td class="tbl-num">+3,600만원</td></tr>
+              <tr><td>60%</td><td class="tbl-num">1,800박</td><td class="tbl-num">1억 800만원</td><td class="tbl-num">+5,400만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="tbl-note">※ 할인 전 동일 판매가격(60,000원/박)을 가정한 단순 매출 비교입니다.</p>
+      </div>
+      <div>
+        <h3 class="mini" style="margin-top:0">반드시 관리해야 할 지표 — RevPAS</h3>
+        <p class="prose">할인 및 취소 반영 후 숙박매출 ÷ 판매 가능 사이트박 수. 할인을 과하게 하면 예약률은 올라도 RevPAS는 오히려 떨어집니다. 땡큐캠핑은 단순 예약 건수가 아니라 <strong>RevPAS와 마케팅 차감 후 기여이익</strong>을 최우선 성과 지표로 관리합니다.</p>
+        <div class="table-wrap mt8">
+          <table class="table-mini">
+            <thead><tr><th scope="col">목표 KPI</th><th scope="col">목표</th></tr></thead>
+            <tbody>
+              <tr><td>캠핑장 상세페이지 방문자</td><td>50% 증가</td></tr>
+              <tr><td>전체 예약률 · 평일 예약률</td><td>5~10%p 상승 · 평일 10%p 상승</td></tr>
+              <tr><td>신규 예약 고객 수 · 재방문율</td><td>20% 증가 · 5%p 상승</td></tr>
+              <tr><td>찜 고객 수 · 후기 작성률</td><td>30% 증가 · 10% 이상</td></tr>
+              <tr><td>판매 가능 사이트당 매출(RevPAS)</td><td><strong>10% 이상 증가</strong></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="note">취소율은 기존 수준 이하로 관리하고, 마케팅 차감 후 기여이익이 지속 증가하는지 봅니다. 땡큐캠핑 관리자 프로그램에도 RevPAS 지표를 기본 추가할 것을 강력히 권장합니다.</p>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ TAB 4 ============ -->
+<section class="view" id="view-4" role="tabpanel" aria-labelledby="tab-4" hidden>
+
+  <section class="sec" id="t4-1" aria-labelledby="t4-1-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">영업</span><span class="sec-tag">12월 22일 땡큐캠핑 영업 브리핑</span></p>
+      <h2 id="t4-1-t">신규 영업 후보 4곳 실행 표</h2>
+      <p class="sec-desc">신규 영업 후보 3건 + 기존 정보 보강 1건입니다. 오늘은 <strong>함평 대동제 생태공원 오토캠핑장</strong>이 최우선입니다.</p>
+    </header>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">우선순위</th><th scope="col">영업 대상</th><th scope="col">추천 대응</th><th scope="col">확인 · 메모</th></tr></thead>
+        <tbody>
+          <tr><td><span class="tag tag-warn">A · 최우선</span></td><td><strong>함평 대동제 생태공원 오토캠핑장</strong></td><td>개장 전 예약 시스템 및 QR 입실 제안</td><td>2026년 12월~2027년 1월 개장 예정 · 위탁기간 5년 · <strong>함평군 산림공원과 061-320-2864</strong>로 예약 시스템 선정 여부 확인</td></tr>
+          <tr><td><span class="tag tag-2nd">B</span></td><td><strong>파주 통일동산 캠핑장</strong></td><td>민간위탁 운영자 선정 일정 확인</td><td>수탁사 대상 영업기회로 분류</td></tr>
+          <tr><td><span class="tag tag-2nd">B</span></td><td><strong>영월 동강오토캠핑장</strong></td><td>신규 수탁사 대상 예약 시스템 제안</td><td>수탁사 대상 영업기회로 분류</td></tr>
+          <tr><td><span class="tag tag-ess">C</span></td><td><strong>파주 공릉 키즈캠핑랜드</strong></td><td>66면 조성계획 추가 확인</td><td>기존 정보 보강 건</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">※ 온비드 전체 목록과 일부 공고 첨부파일은 확인하지 못했고, 현재 접수 중으로 검증된 직접 입찰은 없습니다. 확인 전에는 “검증된 입찰”로 표기하지 않습니다.</p>
+    <div class="btn-row mt16">
+      <button type="button" class="btn btn--ghost js-goto" data-goto="view-5" data-target="t5-2">연락·확인 문구 복사하기</button>
+    </div>
+  </section>
+
+  <section class="sec" id="t4-2" aria-labelledby="t4-2-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">표준 템플릿</span><span class="sec-tag">TQ_m71 · 프리미엄 캠핑장 통합 마케팅 초기 제안서</span></p>
+      <h2 id="t4-2-t">대외 영업·제휴용 표준 제안 구조</h2>
+      <p class="sec-desc">압도적인 자연환경과 품격 있는 시설을 갖춘 프리미엄 캠핑장이 저가 할인 경쟁에 휘말리지 않고, 브랜드 가치와 예약 수익성(RevPAS)을 함께 높이도록 땡큐캠핑의 예약 데이터와 통합 마케팅 역량을 결합한 초기 성장 파트너십입니다.</p>
+    </header>
+    <div class="metrics">
+      <div class="metric"><span>평일·비수기 예약률 초기 목표</span><b>+10%p</b></div>
+      <div class="metric"><span>판매 가능 사이트당 실질 매출</span><b>RevPAS +10%↑</b></div>
+      <div class="metric"><span>예약 상세페이지 신규 유입 목표</span><b>+50%</b></div>
+      <div class="metric accent"><span>도입 구조</span><b>3개월 성과 검증형 파일럿</b></div>
+    </div>
+
+    <h3 class="sub">프리미엄 캠핑장의 흔한 운영 병목 → 제안 방향</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">영역</th><th scope="col">기존 운영 방식 (AS-IS)</th><th scope="col">땡큐캠핑 제안 방향 (TO-BE)</th></tr></thead>
+        <tbody>
+          <tr><td>홍보 채널</td><td>네이버 플레이스 단일 의존</td><td>홈페이지·SEO·SNS·플랫폼 통합 운영</td></tr>
+          <tr><td>고객 유입</td><td>단순 검색 고객 중심</td><td>검색·감성 SNS·플랫폼 큐레이션 다각화</td></tr>
+          <tr><td>가격 정책</td><td>고정가 또는 무분별한 할인</td><td>예약률·잔여기간 기반 탄력 할인(Yield)</td></tr>
+          <tr><td>고객 관리</td><td>일회성 예약 및 입퇴실 관리</td><td>신규·재방문·VIP 자동화 CRM</td></tr>
+          <tr><td>콘텐츠</td><td>시설·규정 위주 단순 안내</td><td>사계절 감성·체험·타깃 스토리텔링</td></tr>
+          <tr><td>성과 관리</td><td>단순 예약 건수 확인</td><td>채널별 전환율·RevPAS·기여이익 분석</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">핵심 실행 솔루션 4대 영역</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">영역</th><th scope="col">핵심 실행</th></tr></thead>
+        <tbody>
+          <tr><td>WEB &amp; SEO<br>공식 홈페이지 &amp; 검색 최적화</td><td>구역·객실별 독립 상세페이지 &amp; 배치도 · 지역·자연·커플·가족 키워드 클러스터 설계 · 구글·네이버 검색엔진 및 구조화 데이터 등록 · 고품질 사진·드론 영상 최적화 및 예약 직결 · 네이버 플레이스·구글 지도·고캠핑 최신화 · 예약 클릭 및 채널별 유입경로(UTM) 추적</td></tr>
+          <tr><td>MEDIA MIX<br>핵심 외부 채널</td><td>네이버 플레이스 주 1~2회 · 공식 홈페이지 상시 · 인스타그램·릴스 주 3회 · 네이버 블로그 주 1~2회 · 유튜브 쇼츠 주 1회 · 인플루언서 체험 월 2팀 내외 (인스타 편성: 자연 40 / 시설 25 / 후기 15 / 여행 10 / 할인 10% 이내)</td></tr>
+          <tr><td>PLATFORM<br>땡큐캠핑 자체 마케팅</td><td>지역·테마 검색광고 · 메인 배너 &amp; 기획전 · 추천테마 큐레이션 · 앱 푸시 &amp; 찜 알림 · 맞춤형 업체 쿠폰 · Q매거진 &amp; 사진전</td></tr>
+          <tr><td>YIELD MANAGEMENT<br>예약률 기반 탄력 할인</td><td>잔여 기간(D-day)과 예약률에 따라 할인 폭 제어 — 성수기·연휴 할인 제외 · 인기 구역 할인 제외 · 판매 최저가격 하한선 · 쿠폰 중복 사용 제한 · 월별 할인 예산 한도 · 취소 후 재예약 악용 차단 (탭 03 시뮬레이터 참고)</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub">대외 영업용 4가지 파트너십 모델</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th scope="col">모델</th><th scope="col">요금 구조</th><th scope="col">특징</th></tr></thead>
+        <tbody>
+          <tr><td>OPTION 1 · 월 정액형</td><td>월 100만~200만원</td><td>명확한 고정 예산으로 통합 마케팅 전 영역을 안정적으로 운영</td></tr>
+          <tr><td>OPTION 2 · 성과 연동형</td><td>증가 매출의 10~15%</td><td>초기 고정비 부담을 최소화하고 성과 발생 시에만 보수 지급</td></tr>
+          <tr><td><strong>혼합형 (기본 + 성과) — 추천</strong></td><td><strong>월 50만~100만원 + 증가 매출 5~10%</strong></td><td>안정적 전담 운영과 매출 성장 인센티브를 결합해 양사 목표를 일치</td></tr>
+          <tr><td>OPTION 4 · 수수료 통합형</td><td>기존 예약 수수료 + 추가 요율</td><td>별도 청구 없이 예약 정산과 일괄 처리하여 관리 단순화</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">투명한 성과 산정 원칙 — 성과 연동 시 자연적인 성수기 매출 증가, 기존 예약분, 사이트 증설, 요금 인상 등 외부 요인은 제외하고 전년 동기간·동일 요일 대비 순기여 성과를 기준으로 월간 보고합니다.</p>
+
+    <h3 class="sub">R&amp;R — 땡큐캠핑과 캠핑장의 역할 분담</h3>
+    <div class="grid2">
+      <div>
+        <h3 class="mini" style="margin-top:0">땡큐캠핑 전담 영역 — 데이터 분석 · 콘텐츠 · 광고 · 매출 최적화</h3>
+        <ul class="clean">
+          <li>통합 마케팅 전략 수립 및 주간·월간 성과 리포트</li>
+          <li>공식 홈페이지·SEO 구축 및 외부 채널(SNS·블로그) 운영</li>
+          <li>땡큐캠핑 검색광고·기획전·앱 푸시·CRM 자동화 집행</li>
+          <li>예약률 모니터링 기반 탄력 할인 정책 제안 및 실행</li>
+          <li>시즌 테마·체험 프로그램 기획 및 파트너사 연계</li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="mini" style="margin-top:0">파트너 캠핑장 협조 영역 — 현장 품질 · 정책 승인 · 자료 지원</h3>
+        <ul class="clean">
+          <li>초기 진단을 위한 기초 운영·가격·예약 현황 공유</li>
+          <li>사진·영상 촬영 및 현장 체험 프로그램 장소 협조</li>
+          <li>마케팅 예산 범위 및 쿠폰·할인 최저가 정책 최종 승인</li>
+          <li>청결·편의시설 유지관리 및 현장 고객 응대 품질 관리</li>
+          <li>월간 성과 리뷰 미팅 참여 및 현장 피드백 공유</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="t4-3" aria-labelledby="t4-3-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">미팅 준비</span><span class="sec-tag">TQ_m71 · 1차 미팅 전 무료 현황 진단</span></p>
+      <h2 id="t4-3-t">1차 미팅 전 무료 현황 진단 체크리스트 8항목</h2>
+      <p class="sec-desc">무작정 광고비를 쓰기 전에, 아래 8가지 기초 항목을 함께 점검해 공실의 진짜 원인과 가장 빠른 매출 개선 포인트를 먼저 진단합니다. 체크는 자동 저장되고 ‘준비 요약 복사’로 미팅 전 공유 문구를 만들 수 있습니다.</p>
+    </header>
+    <div class="copybar">
+      <h3>진단 준비 상태 <span id="diag-count">0 / 8</span></h3>
+      <button type="button" class="btn" id="diag-copy">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span class="btn-label">준비 요약 복사</span>
+      </button>
+    </div>
+    <ul class="checklist" id="diag-list" style="border:1px solid var(--line);border-radius:var(--radius);background:var(--surface)">
+      <li><label><input type="checkbox" class="chk" data-id="d1"><span class="diag-label">최근 1~2년 월별·요일별 예약 추이 <span class="chk-sub">진단 목적: 계절·평일 공실 패턴 파악</span></span></label></li>
+      <li><label><input type="checkbox" class="chk" data-id="d2"><span class="diag-label">구역별 판매 가능 사이트 수 및 상품 구성 <span class="chk-sub">진단 목적: 정확한 예약률 및 RevPAS 산출</span></span></label></li>
+      <li><label><input type="checkbox" class="chk" data-id="d3"><span class="diag-label">주중·주말·성수기 판매가격 및 원가 기준 <span class="chk-sub">진단 목적: 수익성 보호 최저가격 설정</span></span></label></li>
+      <li><label><input type="checkbox" class="chk" data-id="d4"><span class="diag-label">구역별 예약 편차 및 취소 발생 시점 <span class="chk-sub">진단 목적: 탄력 할인·마감임박 시점 설계</span></span></label></li>
+      <li><label><input type="checkbox" class="chk" data-id="d5"><span class="diag-label">기존 홈페이지·플레이스·SNS 운영 현황 <span class="chk-sub">진단 목적: 검색 노출 및 전환 동선 점검</span></span></label></li>
+      <li><label><input type="checkbox" class="chk" data-id="d6"><span class="diag-label">보유 중인 고화질 사진·드론 영상 자산 <span class="chk-sub">진단 목적: 초기 콘텐츠·촬영 범위 최적화</span></span></label></li>
+      <li><label><input type="checkbox" class="chk" data-id="d7"><span class="diag-label">사이트 배정 방식 및 주요 이용 수칙 <span class="chk-sub">진단 목적: 예약 장벽 및 타깃 안내 정비</span></span></label></li>
+      <li><label><input type="checkbox" class="chk" data-id="d8"><span class="diag-label">최근 고객 후기 및 현장 개선 포인트 <span class="chk-sub">진단 목적: 재방문율 저해 요인 선제 해결</span></span></label></li>
+    </ul>
+  </section>
+
+  <section class="sec" id="t4-4" aria-labelledby="t4-4-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">수익성</span><span class="sec-tag">TQ_m71 · RevPAS 착시 비교</span></p>
+      <h2 id="t4-4-t">예약률이 높아도 RevPAS는 떨어질 수 있습니다</h2>
+      <p class="sec-desc">할인 및 취소 반영 후 순 숙박매출 ÷ 판매 가능 사이트박 수 = RevPAS. B 방식처럼 무리하게 가격을 낮추면 예약률은 10%p 높지만 사이트당 실질 매출(RevPAS)은 오히려 10% 하락하고 운영 피로도만 커집니다.</p>
+    </header>
+    <div class="grid2">
+      <div class="callout" style="margin-top:0">
+        <b>A. 가치·수익 중심 운영 — 권장</b>
+        <p><strong>RevPAS 50,000원</strong> · 평균 판매가격 100,000원 · 평균 예약률 50%</p>
+        <p>수익성 평가 <strong>+11.1% 우위</strong></p>
+      </div>
+      <div class="callout warn" style="margin-top:0">
+        <b>B. 저가 할인 중심 운영 — RevPAS −10% 하락</b>
+        <p><strong>RevPAS 45,000원</strong> · 평균 판매가격 75,000원 · 평균 예약률 60%</p>
+        <p>수익성 평가 <strong>예약률↑ · 수익↓</strong></p>
+      </div>
+    </div>
+    <p class="note">땡큐캠핑은 단순 예약 건수가 아니라 RevPAS와 마케팅 차감 후 기여이익을 최우선 성과 지표로 관리합니다.</p>
+
+    <h3 class="sub">3개월 파일럿 로드맵 &amp; 도입 절차</h3>
+    <div class="grid2">
+      <div>
+        <ol class="numlist">
+          <li><b>MONTH 01 · 기반 구축 &amp; 진단</b><span>최근 예약 데이터 분석 및 공실 원인 진단 · 현장 실사 및 고품질 사진·드론 영상 기획 · 상세페이지 전면 개편 및 공식 홈페이지·SEO 구축 · 네이버 플레이스·SNS·예약 연동 환경 정비</span></li>
+          <li><b>MONTH 02 · 유입 확산 &amp; 점화</b><span>다가오는 시즌 얼리버드·첫 예약 프로모션 가동 · 땡큐캠핑 검색광고·기획전·추천테마 집중 노출 · 인스타그램·블로그 정기 콘텐츠 및 인플루언서 협업 · 찜·최근 본 고객 자동화 리타기팅</span></li>
+          <li><b>MONTH 03 · 수익 최적화 &amp; 검증</b><span>평일·비수기 탄력 할인 및 테마 체험 상품 가동 · 실이용 후기 확보 및 재방문 CRM 자동화 안착 · 전년 동기·동일 요일 기준 공정 KPI 성과 리포트 · 검증된 채널 예산 집중 및 연간 확장 계획 수립</span></li>
+        </ol>
+      </div>
+      <div>
+        <h3 class="mini" style="margin-top:0">초기 인프라 구축 가이드 (선택 · 실비 수준)</h3>
+        <div class="table-wrap">
+          <table class="table-mini">
+            <thead><tr><th scope="col">항목</th><th scope="col">비용</th></tr></thead>
+            <tbody>
+              <tr><td>공식 홈페이지 및 SEO 구축</td><td>300만~500만원 (선택)</td></tr>
+              <tr><td>전문 사진 및 드론 영상 촬영</td><td>100만~200만원 (선택)</td></tr>
+              <tr><td>SNS·상세페이지 리뉴얼 디자인</td><td>30만~50만원</td></tr>
+              <tr><td>검색등록 및 성과 분석(UTM) 세팅</td><td>50만~100만원</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="mini">3단계 도입 절차</h3>
+        <ol class="numlist">
+          <li><b>1차 미팅 &amp; 무료 현황 진단</b><span>예약 데이터, 상세페이지, 검색 노출 현황을 함께 검토해 공실 원인과 우선 개선 과제를 무료로 리포트합니다.</span></li>
+          <li><b>맞춤형 실행안 · 조건 확정</b><span>캠핑장 규모와 목표에 맞춘 3개월 파일럿 전략, 목표 KPI(예약률·RevPAS), 파트너십 수수료 모델을 확정합니다.</span></li>
+          <li><b>3개월 파일럿 착수 &amp; 리포트</b><span>콘텐츠·플랫폼·CRM 통합 마케팅을 즉시 실행하고, 매월 투명한 데이터 리포트로 성과를 검증합니다.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</section>
+
+<!-- ============ TAB 5 ============ -->
+<section class="view" id="view-5" role="tabpanel" aria-labelledby="tab-5" hidden>
+
+  <section class="sec" id="t5-1" aria-labelledby="t5-1-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">확인</span><span class="sec-tag">대표님 · 팀에 바로 물어볼 것</span></p>
+      <h2 id="t5-1-t">확정이 필요한 항목</h2>
+      <p class="sec-desc">착수 전에 답이 있어야 하는 것만 모았습니다. 각 항목은 아래 복사 문구와 이어집니다.</p>
+    </header>
+    <ol class="numlist" style="gap:16px">
+      <li><b>서포터즈 32화면 — 풀개발 vs 수동 운영</b><span>전체 화면 32개(회원 14 + 캠핑장 8 + 통합관리자 10). 제안: 초기 3개월은 2가지만 최소 개발(① 서포터즈별·캠핑장별 예약 추적 링크 UTM ② 일반 평점과 ‘서포터즈 방문기’ 후기 영역 분리), 나머지 신청·심사·D+7/12/14 알림·예약 제어는 구글폼·시트·기존 예약페이지로 수동 운영.</span></li>
+      <li><b>월 70~90건 검수 및 알림 관리 담당자</b><span>예약 확인, 퇴실 후 7·12·14일 독촉, 100명분 콘텐츠 검수·수정 요청까지 필요합니다. 담당 인력과 배분 기준을 정합니다.</span></li>
+      <li><b>추적 링크를 통한 예약 전환 성과 데이터 수집 방식</b><span>시범 운영 단계부터 확보해야 합니다. 추적 링크 발급·집계를 개발과 운영 중 어디에서 맡을지 정합니다.</span></li>
+      <li><b>V사이트(데크) 폐쇄 정합성 확인</b><span>TQ_marketing은 V데크(노키즈존·성인 2인)를 홍보 강점으로 언급하지만, TQ_71 실물 샘플 공지에는 2024년 10월 31일부로 F사이트(나홀로존)·V사이트(데크)·3개수대 폐쇄로 표기되어 있습니다. 홍보·촬영 전 현재 운영 시설인지 현장 확인.</span></li>
+      <li><b>기존 도메인 www.yoogarden.com 소유권·작동 여부</b><span>TQ_marketing에 언급된 기존 도메인의 소유권과 운영 상태를 점검합니다.</span></li>
+      <li><b>함평 대동제 생태공원 오토캠핑장 연락 담당자</b><span>2026년 12월~2027년 1월 개장 예정 · 위탁기간 5년. 함평군 산림공원과 061-320-2864로 예약 시스템 선정 여부를 확인하고 예약 시스템·QR 입실을 제안합니다.</span></li>
+      <li><b>최종 그림과 파트너십 모델 방향</b><span>최종 목표는 ‘영업 패키지 상품화’(캠핑장 홈페이지 제작 + 서포터즈 운영 + 캠핑장 할인쿠폰 + 캠핑장 관리자 대시보드). 대외 제안은 혼합형(월 50만~100만원 + 증가 매출 5~10%)을 기준으로 보고 있습니다.</span></li>
+    </ol>
+  </section>
+
+  <section class="sec" id="t5-2" aria-labelledby="t5-2-t">
+    <header class="sec-head">
+      <p class="sec-label"><span class="sec-num">복사</span><span class="sec-tag">원클릭 복사 문구 3종</span></p>
+      <h2 id="t5-2-t">바로 복사해서 쓰는 문구함</h2>
+      <p class="sec-desc">슬랙 보고·질문, 모집공고, 캠핑장 섭외 첫 멘트. 그대로 복사해 상황에 맞게 다듬어 쓰세요.</p>
+    </header>
+
+    <div class="copybar">
+      <h3>1 · 슬랙 보고 / 질문용 초안 — 대표님께 범위·정합성 확인 요청</h3>
+      <button type="button" class="btn js-copy" data-copy-target="decision-block">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span class="btn-label">문구 복사</span>
+      </button>
+    </div>
+    <pre class="copyblock" id="decision-block">안녕하세요. 땡큐캠핑 공식 서포터즈 3개월 파일럿 착수 전에 확인이 필요한 부분 정리해 드립니다.
+
+1. 3개월 시범 운영도 개발부터 할까요?
+- 기획안 화면은 전체 32개(회원 14, 캠핑장 8, 통합관리자 10)입니다.
+- 제안: 초기 3개월은 2가지만 최소 개발(서포터즈별·캠핑장별 예약 추적 링크 UTM, 일반 평점과 '서포터즈 방문기' 후기 영역 분리), 나머지 신청·심사·D+7/12/14 알림·예약 제어는 구글폼·시트·기존 예약페이지로 수동 운영
+- 어느 범위로 진행할까요?
+
+2. 월 70~90건 검수 및 알림 관리는 누가 맡나요?
+- 예약 확인, 퇴실 후 7·12·14일 독촉, 100명분 콘텐츠 검수·수정 요청까지 필요합니다.
+- 담당 인력과 배분 기준을 알려 주세요.
+
+3. 예약 전환 성과는 어떻게 모을까요?
+- 추적 링크를 통한 예약 전환 데이터는 시범 운영 단계부터 확보해야 합니다.
+- 추적 링크 발급·집계를 개발과 운영 중 어디에서 맡을지 확인 부탁드립니다.
+
+4. 포천 유식물원 홍보 전에 현장 확인이 필요한 부분이 있습니다.
+- 마케팅 계획안에는 V데크(노키즈존·성인 2인)가 홍보 강점으로 적혀 있습니다.
+- 그런데 홈페이지 샘플 안내 공지에는 2024년 10월 31일부로 F사이트(나홀로존)·V사이트(데크)·3개수대가 폐쇄로 표기되어 있습니다.
+- 현재 운영 중인 시설이 맞는지 확인 부탁드립니다.
+- 기존 도메인 www.yoogarden.com의 소유권과 작동 여부도 함께 점검 부탁드립니다.
+
+5. 영업 첫 제안은 '혼합형(월 기본 + 성과 연동)'을 기준으로 보고 있습니다. 방향이 맞을까요?</pre>
+
+    <div class="copybar mt32">
+      <h3>2 · 서포터즈 1기 모집공고 초안 <span>— 탭 02 · 원문 16의 공고문 전체와 동일</span></h3>
+      <div class="btn-row">
+        <button type="button" class="btn btn--ghost btn--sm js-goto" data-goto="view-2" data-target="s16">공고문 원문 보기</button>
+        <button type="button" class="btn js-copy" data-copy-target="notice-block">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span class="btn-label">문구 복사</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="copybar mt32">
+      <h3>3 · 캠핑장 섭외 / 영업 첫 멘트 <span>— TQ_Supporters · TQ_m71 기반</span></h3>
+      <button type="button" class="btn js-copy" data-copy-target="outreach-block">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+        <span class="btn-label">문구 복사</span>
+      </button>
+    </div>
+    <pre class="copyblock" id="outreach-block">안녕하세요, 땡큐캠핑입니다.
+
+비어 있는 평일 캠핑 사이트를 무료 홍보와 예약으로 바꿔 드리는 제안으로 연락드렸습니다.
+
+■ 이런 자리면 충분합니다
+- 평일 공실, 마감 임박 잔여 사이트, 신규 오픈 기간의 사이트
+- 주 1사이트, 2박 3일 무료 제공 (주말 제공은 캠핑장 판단에 맡깁니다)
+- 제공 가능한 날짜와 사이트만 정해 주시면 됩니다.
+
+■ 캠핑장에 드리는 것
+- 땡큐캠핑 공식 서포터즈가 직접 방문해 콘텐츠를 제작합니다.
+  (인스타그램·네이버 블로그·유튜브, 실제 조회수·도달률 기준으로 선발)
+- 콘텐츠는 캠핑장 상세페이지와 홍보 채널에 활용합니다.
+- 서포터즈별 전용 예약 추적 링크로 실제 예약 전환과 매출을 함께 확인합니다.
+- 필요하면 홈페이지·검색 노출·할인쿠폰·성과 대시보드까지 단계별로 연동합니다.
+
+■ 땡큐캠핑이 맡는 일
+- 서포터즈 모집·심사·예약·방문·콘텐츠 검수·활동 관리
+- 성과는 RevPAS(판매 가능 사이트당 실질 매출)와 예약 증가액으로 보고합니다.
+
+비어 있는 캠핑 사이트를 홍보 기회로 바꿔 보시겠습니까?
+가장 편한 시간에 짧게 안내드리겠습니다. 감사합니다.</pre>
+    <p class="note">함평 대동제 생태공원 오토캠핑장에는 첫 문단에 “신규 개장을 앞둔 캠핑장의 예약 시스템과 QR 입실 도입”을 한 줄 덧붙여 쓰면 좋습니다.</p>
+  </section>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-in">
+    <div><b>땡큐캠핑 통합 마케팅 · 서포터즈 실행 워크플로우</b><br>원본 문서 5종(TQ_Supporters · TQ_marketing · TQ_m71 · TQ_71 · 12/22 영업 브리핑) 통합 정리. 체크리스트·수동 대체 표시는 이 브라우저에만 저장됩니다.</div>
+    <div>단일 HTML · 외부 빌드 없음 · GitHub Pages</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var $ = function(s, r){ return (r || document).querySelector(s); };
+  var $$ = function(s, r){ return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
+  var fmt = function(n){ return Number(n).toLocaleString('ko-KR'); };
+
+  /* 1. view tabs */
+  var tabs = $$('.viewtab');
+  var panels = $$('.view');
+  var tabbar = $('.viewtabs');
+  function showView(id, scroll){
+    tabs.forEach(function(t){
+      var on = t.dataset.view === id;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.tabIndex = on ? 0 : -1;
+    });
+    panels.forEach(function(p){
+      var on = p.id === id;
+      if (on) {
+        p.hidden = false;
+        p.classList.remove('view-enter');
+        void p.offsetWidth;
+        p.classList.add('view-enter');
+      } else {
+        p.hidden = true;
+      }
+    });
+    if (window.history && history.replaceState) history.replaceState(null, '', '#' + id);
+    if (scroll && tabbar) window.scrollTo({ top: tabbar.offsetTop, behavior: 'auto' });
+  }
+  tabs.forEach(function(t, i){
+    t.addEventListener('click', function(){ showView(t.dataset.view, true); });
+    t.addEventListener('keydown', function(e){
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        var n = (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+        tabs[n].focus();
+        showView(tabs[n].dataset.view, false);
+      }
+    });
+  });
+  var start = (location.hash || '').replace('#', '');
+  var startEl = start ? document.getElementById(start) : null;
+  showView(startEl && startEl.classList.contains('view') ? start : 'view-1', false);
+
+  $$('.js-goto').forEach(function(b){
+    b.addEventListener('click', function(){
+      var id = b.dataset.goto;
+      showView(id, true);
+      var tgt = b.dataset.target ? document.getElementById(b.dataset.target) : null;
+      if (tgt) setTimeout(function(){ tgt.scrollIntoView({ block: 'start' }); }, 40);
+    });
+  });
+
+  /* 2. storage */
+  function load(key, fallback){ try { var v = JSON.parse(localStorage.getItem(key) || 'null'); return v || fallback; } catch(e){ return fallback; } }
+  function save(key, val){ try { localStorage.setItem(key, JSON.stringify(val)); } catch(e){} }
+
+  /* 3. checklist + progress */
+  var CHECK_KEY = 'tq-workflow:checks:v1';
+  var checks = load(CHECK_KEY, {});
+  var chks = $$('input.chk');
+  function updateProgress(){
+    var done = chks.filter(function(c){ return c.checked; }).length;
+    var total = chks.length;
+    var pct = total ? Math.round(done / total * 100) : 0;
+    var tc = $('#tp-count'); if (tc) tc.textContent = done + ' / ' + total;
+    var tf = $('#tp-fill'); if (tf) tf.style.width = pct + '%';
+    var cc = $('#cs-count'); if (cc) cc.textContent = done + ' / ' + total;
+    var cf = $('#cs-fill'); if (cf) cf.style.width = pct + '%';
+    var dc = $('#diag-count'); if (dc) dc.textContent = $$('#diag-list .chk').filter(function(c){ return c.checked; }).length + ' / 8';
+  }
+  chks.forEach(function(c){
+    c.checked = !!checks[c.dataset.id];
+    c.addEventListener('change', function(){
+      if (c.checked) checks[c.dataset.id] = true; else delete checks[c.dataset.id];
+      save(CHECK_KEY, checks);
+      updateProgress();
+    });
+  });
+  updateProgress();
+  var resetBtn = $('#check-reset');
+  if (resetBtn) resetBtn.addEventListener('click', function(){
+    if (chks.some(function(c){ return c.checked; }) && !window.confirm('체크한 내용을 모두 지울까요?')) return;
+    checks = {};
+    save(CHECK_KEY, checks);
+    chks.forEach(function(c){ c.checked = false; });
+    updateProgress();
+  });
+
+  /* 4. copy */
+  function copyText(text, btn){
+    var label = btn.querySelector('.btn-label');
+    if (!btn.dataset.origLabel && label) btn.dataset.origLabel = label.textContent;
+    function done(){
+      btn.classList.add('is-copied');
+      if (label) label.textContent = '복사됨';
+      clearTimeout(btn._t);
+      btn._t = setTimeout(function(){
+        btn.classList.remove('is-copied');
+        if (label) label.textContent = btn.dataset.origLabel;
+      }, 1800);
+    }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '-1000px';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); done(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
+    else fallback();
+  }
+  $$('.js-copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var el = document.getElementById(btn.dataset.copyTarget);
+      if (el) copyText(el.textContent.replace(/^\n+|\n+$/g, ''), btn);
+    });
+  });
+
+  /* 5. minimum qualification judge */
+  var CH = {
+    insta: { metric: '팔로워 수', base: 1000, pref: 5000, unit: '명' },
+    blog: { metric: '일평균 방문자 수', base: 300, pref: 1000, unit: '명' },
+    tube: { metric: '구독자 수', base: 500, pref: 3000, unit: '명' }
+  };
+  var ch = 'insta';
+  var jVal = $('#judge-val');
+  if (jVal) {
+    var jMetric = $('#judge-metric'), jFill = $('#judge-fill'), jTick = $('#judge-tick');
+    var jBase = $('#judge-base'), jPref = $('#judge-pref'), jRes = $('#judge-result'), jBig = $('#judge-big'), jSub = $('#judge-sub');
+    var renderJudge = function(){
+      var c = CH[ch];
+      var v = Math.max(0, Number(jVal.value) || 0);
+      jMetric.textContent = c.metric;
+      jBase.textContent = '기본 ' + fmt(c.base) + c.unit + '↑';
+      jPref.textContent = '우대 ' + fmt(c.pref) + c.unit + '↑';
+      jFill.style.width = Math.min(100, v / c.pref * 100) + '%';
+      jTick.style.left = (c.base / c.pref * 100) + '%';
+      jRes.classList.remove('state-miss', 'state-pref');
+      if (v >= c.pref) {
+        jRes.classList.add('state-pref');
+        jBig.textContent = '우대 기준 충족';
+        jSub.textContent = c.metric + ' ' + fmt(v) + c.unit + ' — 기본 기준(' + fmt(c.base) + c.unit + ')과 우대 기준(' + fmt(c.pref) + c.unit + ')을 모두 넘었습니다.';
+      } else if (v >= c.base) {
+        jBig.textContent = '최소 기준 통과';
+        jSub.textContent = '우대 기준까지 ' + fmt(c.pref - v) + c.unit + ' 남았습니다. 인사이트 캡처로 실제 조회수·도달률을 확인하세요.';
+      } else {
+        jRes.classList.add('state-miss');
+        jBig.textContent = '최소 기준 미달';
+        jSub.textContent = '기본 기준 ' + fmt(c.base) + c.unit + '까지 ' + fmt(c.base - v) + c.unit + ' 부족합니다.';
+      }
+    };
+    $$('#judge .chipbtn').forEach(function(b){
+      b.addEventListener('click', function(){
+        ch = b.dataset.ch;
+        $$('#judge .chipbtn').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        renderJudge();
+      });
+    });
+    jVal.addEventListener('input', renderJudge);
+    renderJudge();
+  }
+
+  /* 6. 100-point score */
+  var sc = $$('#score input[type=range]');
+  if (sc.length) {
+    var scTotal = $('#score-total'), scGrade = $('#score-grade'), scRes = $('#score-result'), scLegend = $('#score-legend');
+    var renderScore = function(){
+      var t = 0;
+      sc.forEach(function(s){
+        t += Number(s.value);
+        var o = document.getElementById(s.id + '-out');
+        if (o) o.textContent = s.value;
+      });
+      scTotal.textContent = t + ' / 100점';
+      var g, cls;
+      if (t >= 85) { g = 'excellent'; cls = ''; scGrade.textContent = '우수 서포터즈'; }
+      else if (t >= 70) { g = 'normal'; cls = 'g-mid'; scGrade.textContent = '일반 서포터즈'; }
+      else if (t >= 60) { g = 'reserve'; cls = 'g-low'; scGrade.textContent = '예비 서포터즈'; }
+      else { g = 'hold'; cls = 'g-hold'; scGrade.textContent = '선정 보류'; }
+      scGrade.className = 'grade-badge ' + cls;
+      $$('li', scLegend).forEach(function(li){ li.classList.toggle('is-on', li.dataset.g === g); });
+      scRes.classList.toggle('state-miss', g === 'hold');
+    };
+    sc.forEach(function(s){ s.addEventListener('input', renderScore); });
+    renderScore();
+  }
+
+  /* 7. 32 screens filter + manual marks */
+  var SCREEN_KEY = 'tq-workflow:manual:v1';
+  var manual = load(SCREEN_KEY, {});
+  var rows = $$('tr.screen-row');
+  var curFilter = 'all';
+  var shownEl = $('#screen-shown'), mCountEl = $('#manual-count');
+  function applyScreenFilter(){
+    var shown = 0, mCount = 0;
+    rows.forEach(function(r){
+      var id = r.querySelector('.manual-chk').dataset.screen;
+      var isManual = !!manual[id];
+      if (isManual) mCount++;
+      var vis = curFilter === 'all'
+        || (curFilter === 'essential' && r.dataset.priority === 'essential')
+        || (curFilter === 'second' && r.dataset.priority === 'second')
+        || (curFilter === 'manual' && isManual);
+      r.hidden = !vis;
+      r.classList.toggle('manual-row', isManual);
+      if (vis) shown++;
+    });
+    if (shownEl) shownEl.textContent = shown;
+    if (mCountEl) mCountEl.textContent = mCount;
+  }
+  if (rows.length) {
+    $$('.manual-chk').forEach(function(c){
+      c.checked = !!manual[c.dataset.screen];
+      c.addEventListener('change', function(){
+        if (c.checked) manual[c.dataset.screen] = true; else delete manual[c.dataset.screen];
+        save(SCREEN_KEY, manual);
+        applyScreenFilter();
+      });
+    });
+    $$('[data-screen-filter]').forEach(function(b){
+      b.addEventListener('click', function(){
+        curFilter = b.dataset.screenFilter;
+        $$('[data-screen-filter]').forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        applyScreenFilter();
+      });
+    });
+    applyScreenFilter();
+  }
+
+  /* 8. scale simulator */
+  var sCamps = $('#sim-camps');
+  function approxViews(n){
+    if (n >= 1e8) return '약 ' + (n / 1e8).toFixed(1).replace(/\.0$/, '') + '억 회';
+    if (n >= 1e4) return '약 ' + Math.round(n / 1e4).toLocaleString('ko-KR') + '만 회';
+    return '약 ' + fmt(Math.round(n)) + '회';
+  }
+  if (sCamps) {
+    var sRate = $('#sim-rate'), sReg = $('#sim-reg'), sViews = $('#sim-views');
+    var renderSim = function(){
+      var camps = Number(sCamps.value), rate = Number(sRate.value), reg = Number(sReg.value), views = Number(sViews.value);
+      $('#sim-camps-out').textContent = fmt(camps);
+      $('#sim-rate-out').textContent = rate;
+      $('#sim-reg-out').textContent = reg;
+      $('#sim-views-out').textContent = fmt(views);
+      var sites = Math.round(camps * 52 / 12);
+      var visits = Math.round(sites * rate / 100);
+      var cm = Math.round(visits * reg / 100);
+      var cy = cm * 12;
+      $('#sim-sites').textContent = fmt(sites) + '건';
+      $('#sim-visits').textContent = fmt(visits) + '건';
+      $('#sim-cont-m').textContent = fmt(cm) + '건';
+      $('#sim-cont-y').textContent = fmt(cy) + '건';
+      $('#sim-reach-m').textContent = approxViews(cm * views);
+      $('#sim-reach-y').textContent = approxViews(cy * views);
+      $$('[data-camps]').forEach(function(b){ b.setAttribute('aria-pressed', Number(b.dataset.camps) === camps ? 'true' : 'false'); });
+    };
+    [sCamps, sRate, sReg, sViews].forEach(function(el){ el.addEventListener('input', renderSim); });
+    $$('[data-camps]').forEach(function(b){
+      b.addEventListener('click', function(){ sCamps.value = b.dataset.camps; renderSim(); });
+    });
+    renderSim();
+  }
+
+  /* 9. opportunity cost */
+  var ecoPrice = $('#eco-price');
+  var ecoRate = 10;
+  if (ecoPrice) {
+    var renderEco = function(){
+      var p = Math.max(0, Number(ecoPrice.value) || 0);
+      var m = Math.round(p * 2 * 52 / 12), y = p * 2 * 52;
+      $('#eco-1n').textContent = fmt(p) + '원';
+      $('#eco-2n').textContent = fmt(p * 2) + '원';
+      $('#eco-m').textContent = fmt(m) + '원';
+      $('#eco-y').textContent = fmt(y) + '원';
+      $$('[data-rate]').forEach(function(b){
+        var r = Number(b.dataset.rate);
+        var small = b.querySelector('[data-rate-val]');
+        if (small) small.textContent = fmt(Math.round(y * r / 100)) + '원';
+        b.setAttribute('aria-pressed', r === ecoRate ? 'true' : 'false');
+      });
+      var val = Math.round(y * ecoRate / 100);
+      $('#eco-rate-label').textContent = ecoRate + '%';
+      $('#eco-big').textContent = fmt(val) + '원';
+      $('#eco-sub').textContent = '연간 정상가 ' + fmt(y) + '원 중 실제로 팔릴 수 있었던 몫(' + ecoRate + '%)입니다.';
+    };
+    ecoPrice.addEventListener('input', renderEco);
+    $$('[data-rate]').forEach(function(b){
+      b.addEventListener('click', function(){ ecoRate = Number(b.dataset.rate); renderEco(); });
+    });
+    renderEco();
+  }
+
+  /* 10. yield simulator */
+  var ymD = $('#ym-d');
+  if (ymD) {
+    var ymRate = $('#ym-rate');
+    var renderYield = function(){
+      var d = Number(ymD.value), rate = Number(ymRate.value);
+      $('#ym-d-out').textContent = 'D-' + d;
+      $('#ym-rate-out').textContent = rate + '%';
+      var res = $('#ym-result'), big = $('#ym-big'), act = $('#ym-action'), bucket = $('#ym-bucket');
+      var th, bigTxt, actTxt, key;
+      if (d <= 1) { key = 'D-1'; th = 70; bigTxt = '최대 25% 할인'; actTxt = '잔여 사이트 한정 특가'; }
+      else if (d <= 3) { key = 'D-3'; th = 60; bigTxt = '15~20% 할인'; actTxt = '마감임박 타깃 할인'; }
+      else if (d <= 7) { key = 'D-7'; th = 50; bigTxt = '10~15% 할인'; actTxt = '땡큐캠핑 검색광고·기획전 집중 노출 및 할인 병행'; }
+      else if (d <= 14) { key = 'D-14'; th = 40; bigTxt = '10% 할인'; actTxt = '관심 고객 대상 쿠폰'; }
+      else { key = 'D-30'; th = 20; bigTxt = '10% 할인'; actTxt = '얼리버드 조기 예약 프로모션'; }
+      res.classList.remove('state-miss', 'state-pref');
+      if (rate >= 80) {
+        bucket.textContent = key + ' · 예약률 80% 이상';
+        big.textContent = '정상가 유지';
+        act.textContent = '일반 할인 즉시 중단 — 원가 이상 정상 판매';
+      } else if (rate < th) {
+        bucket.textContent = key + ' · 예약률 ' + th + '% 미만 구간';
+        big.textContent = bigTxt;
+        act.textContent = actTxt;
+        res.classList.add('state-pref');
+      } else {
+        bucket.textContent = key + ' · 예약률 ' + th + '% 이상 구간';
+        big.textContent = '할인 없음 · 정상가 유지';
+        act.textContent = '현재 예약률은 목표선 위 — 할인 대신 채널 노출만 유지';
+      }
+    };
+    ymD.addEventListener('input', renderYield);
+    ymRate.addEventListener('input', renderYield);
+    renderYield();
+  }
+
+  /* 11. RevPAS simulator */
+  var rpSites = $('#rp-sites');
+  if (rpSites) {
+    var won = function(n){ return fmt(Math.round(n)) + '원'; };
+    var manwon = function(n){
+      var sign = n < 0 ? '-' : '';
+      var v = Math.round(Math.abs(n) / 10000);
+      if (v >= 10000) {
+        var eok = Math.floor(v / 10000), rest = v % 10000;
+        return sign + eok + '억' + (rest ? ' ' + fmt(rest) + '만' : '만') + '원';
+      }
+      return sign + fmt(v) + '만원';
+    };
+    var rpEls = ['rp-sites', 'rp-price', 'rp-base', 'rp-target', 'rp-disc', 'rp-mkt'].map(function(id){ return document.getElementById(id); });
+    var renderRP = function(){
+      var sites = Number(rpEls[0].value), price = Number(rpEls[1].value);
+      var base = Number(rpEls[2].value), target = Number(rpEls[3].value);
+      var disc = Number(rpEls[4].value), mkt = Number(rpEls[5].value);
+      if (target < base) { target = Math.min(90, base + 5); rpEls[3].value = target; }
+      $('#rp-sites-out').textContent = fmt(sites);
+      $('#rp-price-out').textContent = fmt(price);
+      $('#rp-base-out').textContent = base;
+      $('#rp-target-out').textContent = target;
+      $('#rp-disc-out').textContent = disc;
+      $('#rp-mkt-out').textContent = fmt(Math.round(mkt / 10000)) + '만원';
+      var siteNights = sites * 30;
+      var baseN = Math.round(siteNights * base / 100);
+      var targN = Math.round(siteNights * target / 100);
+      var addN = targN - baseN;
+      var baseRev = baseN * price, targRev = targN * price, addRev = addN * price;
+      var discCost = addRev * disc / 100;
+      var varCost = addN * 10000;
+      var contrib = addRev - discCost - mkt - varCost;
+      var revpasT = (baseRev + addRev - discCost) / siteNights;
+      var revpasB = baseRev / siteNights;
+      var delta = revpasT - revpasB;
+      $('#rp-rev-target').textContent = manwon(targRev);
+      $('#rp-rev-sub').textContent = '월 ' + fmt(targN) + '박 (기존 대비 ' + (addN >= 0 ? '+' : '') + fmt(addN) + '박)';
+      $('#rp-rev-add').textContent = (addRev >= 0 ? '+' : '') + manwon(addRev);
+      $('#rp-contrib').textContent = (contrib >= 0 ? '+' : '') + manwon(contrib);
+      $('#rp-revpas').textContent = won(revpasT);
+      $('#rp-revpas-sub').textContent = '기존 ' + won(revpasB) + ' 대비 ' + (delta >= 0 ? '+' : '') + fmt(Math.round(delta)) + '원/박';
+      $('#rpb-nights').textContent = fmt(addN) + '박';
+      $('#rpb-rev').textContent = (addRev >= 0 ? '+' : '') + manwon(addRev);
+      $('#rpb-disc').textContent = '-' + manwon(discCost);
+      $('#rpb-mkt').textContent = '-' + manwon(mkt);
+      $('#rpb-var').textContent = '-' + manwon(varCost);
+      $('#rpb-contrib').textContent = (contrib >= 0 ? '+' : '') + manwon(contrib);
+      $$('[data-rp-preset]').forEach(function(b){
+        b.setAttribute('aria-pressed', (base + Number(b.dataset.rpPreset)) === target ? 'true' : 'false');
+      });
+    };
+    rpEls.forEach(function(el){ el.addEventListener('input', renderRP); });
+    $$('[data-rp-preset]').forEach(function(b){
+      b.addEventListener('click', function(){
+        var base = Number(rpEls[2].value);
+        rpEls[3].value = Math.min(90, base + Number(b.dataset.rpPreset));
+        renderRP();
+      });
+    });
+    renderRP();
+  }
+
+  /* 12. diagnosis summary copy */
+  var diagBtn = $('#diag-copy');
+  if (diagBtn) {
+    diagBtn.addEventListener('click', function(){
+      var items = $$('#diag-list .chk');
+      var done = items.filter(function(c){ return c.checked; }).length;
+      var lines = ['1차 미팅 전 무료 현황 진단 체크리스트 (' + done + ' / ' + items.length + ' 확인)'];
+      items.forEach(function(c){
+        var el = c.parentNode.querySelector('.diag-label');
+        var clone = el.cloneNode(true);
+        var sub = clone.querySelector('.chk-sub');
+        var subTxt = sub ? ' — ' + sub.textContent.replace(/\s+/g, ' ').trim() : '';
+        if (sub) sub.remove();
+        var label = clone.textContent.replace(/\s+/g, ' ').trim();
+        lines.push((c.checked ? '[확인] ' : '[미확인] ') + label + subTxt);
+      });
+      lines.push('');
+      lines.push('준비된 항목은 미팅 전에 공유드리고, 나머지는 현장에서 함께 확인하겠습니다.');
+      copyText(lines.join('\n'), diagBtn);
+    });
+  }
+})();
+</script>
+</body>
+</html>
